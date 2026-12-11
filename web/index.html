@@ -79,8 +79,10 @@
       <p>agent 每一步自己决定调用哪个工具，并写出这一步要解决的<b>子问题</b>和<b>已知 / 还缺</b>什么；证据够了就提交答案。作答后另做一次<b>引用校验</b>，客观题当场用 AirQA 官方判分函数打分。</p>
       <div class="legend">
         <div class="tool-search_papers"><span class="tool-pill" data-icon="search_papers">检索论文</span><span>在 1.4 万篇论文的标题、摘要中混合检索（BM25 + 向量），返回前 10 篇及作者、页数等元数据</span></div>
+        <div class="tool-search_fulltext"><span class="tool-pill" data-icon="search_fulltext">全文找论文</span><span>在所有论文的正文里检索，按论文汇总，返回前 10 篇各一段；用正文细节描述的论文用它找</span></div>
         <div class="tool-search_chunks"><span class="tool-pill" data-icon="search_chunks">检索段落</span><span>在一篇论文内检索章节块，重排后返回前 3 段</span></div>
-        <div class="tool-read_section"><span class="tool-pill" data-icon="read_section">阅读章节</span><span>读一篇论文的整个章节（连同子章节），或编号的参考文献表</span></div>
+        <div class="tool-read_section"><span class="tool-pill" data-icon="read_section">阅读章节</span><span>读一篇论文的整个章节（连同子章节）；另有编号参考文献（附被引论文的 paper_id）、PDF 首页、PDF 超链接</span></div>
+        <div class="tool-find_in_paper"><span class="tool-pill" data-icon="find_in_paper">关键词查找</span><span>在 PDF 原文（含脚注）和超链接里精确查找关键词，适合链接、邮箱、数字、专有名词</span></div>
         <div class="tool-answer"><span class="tool-pill" data-icon="answer">提交答案</span><span>给出答案和支撑它的证据编号</span></div>
       </div>
       <p class="muted small">所有检索结果按 E1、E2… 编号存入右侧证据库。左侧"上次答对 / 答错"是新工具全量评测时的结果。</p>

@@ -9,6 +9,8 @@
   --papers: #2563eb;  --papers-soft: #eef4ff;
   --chunks: #0d9488;  --chunks-soft: #ecfbf8;
   --section: #7c3aed; --section-soft: #f4f0ff;
+  --fulltext: #0369a1; --fulltext-soft: #e9f5fc;
+  --find: #b45309;    --find-soft: #fff6e6;
   --answer: #16a34a;  --answer-soft: #effbf2;
   --bad: #dc2626;     --bad-soft: #fff1f1;
   --warn: #c2410c;    --warn-soft: #fff4ec;
@@ -135,6 +137,8 @@ pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); f
 .step.tool-search_papers .num { border-color: var(--papers); color: var(--papers); }
 .step.tool-search_chunks .num { border-color: var(--chunks); color: var(--chunks); }
 .step.tool-read_section .num { border-color: var(--section); color: var(--section); }
+.step.tool-search_fulltext .num { border-color: var(--fulltext); color: var(--fulltext); }
+.step.tool-find_in_paper .num { border-color: var(--find); color: var(--find); }
 .step.tool-answer .num, .step.final .num { border-color: var(--answer); color: var(--answer); }
 .step.open-step .num { border-color: var(--accent); color: var(--accent); }
 .step-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -156,8 +160,10 @@ details.thinking .pre { white-space: pre-wrap; font-size: 13px; color: #4b5563; 
 .tool-search_papers { --tc: var(--papers); --tcs: var(--papers-soft); }
 .tool-search_chunks { --tc: var(--chunks); --tcs: var(--chunks-soft); }
 .tool-read_section { --tc: var(--section); --tcs: var(--section-soft); }
+.tool-search_fulltext { --tc: var(--fulltext); --tcs: var(--fulltext-soft); }
+.tool-find_in_paper { --tc: var(--find); --tcs: var(--find-soft); }
 .tool-answer { --tc: var(--answer); --tcs: var(--answer-soft); }
-.call.tool-search_papers, .call.tool-search_chunks, .call.tool-read_section, .call.tool-answer { border-left: 3px solid var(--tc); }
+.call[class*="tool-"] { border-left: 3px solid var(--tc); }
 .query { font-weight: 600; }
 .target { font-size: 12px; }
 .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 10px; }
@@ -203,6 +209,7 @@ details.thinking .pre { white-space: pre-wrap; font-size: 13px; color: #4b5563; 
 .ev-paper { border-left: 3px solid var(--papers); }
 .ev-chunk { border-left: 3px solid var(--chunks); }
 .ev-section { border-left: 3px solid var(--section); }
+.ev-match { border-left: 3px solid var(--find); }
 
 .panel .hint { padding: 0 16px 8px; font-size: 12px; color: var(--muted); }
 .ev-list { overflow-y: auto; padding: 4px 12px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }

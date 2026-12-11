@@ -13,3 +13,5 @@ tiktoken
 python-dotenv
 fastapi
 uvicorn
+pymupdf
+huggingface_hub

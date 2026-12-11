@@ -6,7 +6,9 @@ const html = s => { const t = document.createElement("template"); t.innerHTML = 
 
 const ICON = {
   search_papers: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  search_fulltext: '<svg viewBox="0 0 24 24"><path d="M3 5h11M3 10h7M3 15h6M3 20h9"/><circle cx="17" cy="15" r="4"/><path d="M20 18l2 2"/></svg>',
   search_chunks: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
+  find_in_paper: '<svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
   read_section: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg>',
   answer: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -22,8 +24,11 @@ const TYPES = {
   retrieval: { label: "找论文", desc: "找论文：在给定会议里按描述找到那篇论文，答案是标题" },
   comprehensive: { label: "综合", desc: "综合：先按描述找到论文，再回答论文里的细节" },
 };
-const TOOLS = { search_papers: "检索论文", search_chunks: "检索段落", read_section: "阅读章节", answer: "提交答案" };
-const KINDS = { paper: "论文", chunk: "段落", section: "章节" };
+const TOOLS = {
+  search_papers: "检索论文", search_fulltext: "全文找论文", search_chunks: "检索段落",
+  read_section: "阅读章节", find_in_paper: "关键词查找", answer: "提交答案",
+};
+const KINDS = { paper: "论文", chunk: "段落", section: "章节", match: "匹配句" };
 
 const state = {
   questions: [], providers: {}, current: null, controller: null,
@@ -305,13 +310,14 @@ function callCard(c) {
       <div class="cite-row"><span class="label">引用</span>${(a.evidence || []).map(chip).join("") || '<span class="muted small">无</span>'}</div>`;
     return node;
   }
-  const where = c.name === "search_papers"
+  const where = c.name === "search_papers" || c.name === "search_fulltext"
     ? (a.conference ? `范围：${esc(a.conference)}` : "范围：全部会议")
     : `论文：${esc(state.titles[a.paper_id] || a.paper_id)}`;
   node.innerHTML = `
     <div class="call-head">${pill}
       ${a.query ? `<span class="query">“${esc(a.query)}”</span>` : ""}
       ${a.section ? `<span class="query">章节“${esc(a.section)}”</span>` : ""}
+      ${a.keyword ? `<span class="query">关键词“${esc(a.keyword)}”</span>` : ""}
       <span class="target muted">${where}</span></div>
     <div class="judge">
       <div><span class="label">子问题</span><p>${esc(a.sub_question || "—")}</p></div>
