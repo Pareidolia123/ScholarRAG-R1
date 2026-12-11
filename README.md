@@ -16,6 +16,7 @@
 | `agent.py` | agent 循环（函数调用）+ 作答 + 引用校验 |
 | `run_agent.py` | 批量运行 agent，用 AirQA 官方判分函数评测（主观题用 GLM-5.3 判分），结果写到 `results/agent/` |
 | `analyze_errors.py` | 错误归因：规则信号 + LLM 读轨迹，统计各类错误占比 |
+| `web_app.py`、`web/` | 网页演示：选题、填写模型接口，实时展示每一步检索、判断和作答过程 |
 
 ## 运行阶段 1
 
@@ -45,3 +46,12 @@ python run_agent.py --counts 96 94 288 85 --workers 8 --out results/agent/stage3
 python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/stage3_subjective170.jsonl  # 170 道主观题
 LLM_PROVIDER=glm-think python analyze_errors.py results/agent/stage3_full563.jsonl                           # 错误归因
 ```
+
+## 网页演示
+
+```bash
+pip install fastapi uvicorn
+CUDA_VISIBLE_DEVICES=0 python web_app.py --port 8501   # 加载索引约 2.5 分钟
+```
+
+浏览器打开 http://localhost:8501（在远程服务器上运行时，用 VS Code 或 `ssh -L 8501:localhost:8501` 转发端口）。左侧选题，顶部选模型并填写 API key（预设模型留空则用服务器环境变量里的 key；key 不会保存），点"运行"后逐步显示工具调用、子问题和"已知 / 还缺"、检索结果、思考过程、证据库、最终答案、引用校验和官方判分。

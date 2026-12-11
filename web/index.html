@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScholarRAG-R1 · 检索过程演示</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">ScholarRAG-R1</div>
+      <div class="brand-sub">AI 论文问答 · 多步检索过程演示</div>
+    </div>
+  </div>
+  <div class="settings">
+    <label class="field">
+      <span>模型</span>
+      <select id="provider">
+        <option value="deepseek">DeepSeek · deepseek-chat</option>
+        <option value="deepseek-think">DeepSeek · 思考模式（reasoner）</option>
+        <option value="glm">GLM-5.3 · 低思考</option>
+        <option value="glm-think">GLM-5.3 · 思考模式</option>
+        <option value="custom">自定义（OpenAI 兼容接口）</option>
+      </select>
+    </label>
+    <label class="field custom-only">
+      <span>接口地址</span>
+      <input id="base-url" placeholder="https://api.example.com/v1" spellcheck="false">
+    </label>
+    <label class="field custom-only">
+      <span>模型名</span>
+      <input id="model" placeholder="model-name" spellcheck="false">
+    </label>
+    <label class="field">
+      <span>API Key</span>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel questions">
+    <div class="panel-head">
+      <h2>题目</h2>
+      <span id="q-count" class="muted small"></span>
+    </div>
+    <input id="search" class="search" placeholder="搜索题目或锚点论文标题…" spellcheck="false">
+    <div class="filters">
+      <div class="chips" data-filter="type">
+        <span class="chip-label">题型</span>
+        <button data-value="" class="on">全部</button>
+        <button data-value="single">单篇</button>
+        <button data-value="multiple">跨论文</button>
+        <button data-value="retrieval">找论文</button>
+        <button data-value="comprehensive">综合</button>
+      </div>
+      <div class="chips" data-filter="kind">
+        <span class="chip-label">判分</span>
+        <button data-value="" class="on">全部</button>
+        <button data-value="objective">客观题</button>
+        <button data-value="subjective">主观题</button>
+      </div>
+      <div class="chips" data-filter="last">
+        <span class="chip-label">上次</span>
+        <button data-value="" class="on">全部</button>
+        <button data-value="right">上次答对</button>
+        <button data-value="wrong">上次答错</button>
+      </div>
+    </div>
+    <div id="q-list" class="q-list"></div>
+  </aside>
+
+  <section class="center">
+    <div id="intro" class="card intro">
+      <h1>选一道题，看 agent 怎么一步步找到答案</h1>
+      <p>agent 每一步自己决定调用哪个工具，并写出这一步要解决的<b>子问题</b>和<b>已知 / 还缺</b>什么；证据够了就提交答案。作答后另做一次<b>引用校验</b>，客观题当场用 AirQA 官方判分函数打分。</p>
+      <div class="legend">
+        <div class="tool-search_papers"><span class="tool-pill" data-icon="search_papers">检索论文</span><span>在 1.4 万篇论文的标题、摘要中混合检索（BM25 + 向量），返回前 10 篇及作者、页数等元数据</span></div>
+        <div class="tool-search_chunks"><span class="tool-pill" data-icon="search_chunks">检索段落</span><span>在一篇论文内检索章节块，重排后返回前 3 段</span></div>
+        <div class="tool-read_section"><span class="tool-pill" data-icon="read_section">阅读章节</span><span>读一篇论文的整个章节（连同子章节），或编号的参考文献表</span></div>
+        <div class="tool-answer"><span class="tool-pill" data-icon="answer">提交答案</span><span>给出答案和支撑它的证据编号</span></div>
+      </div>
+      <p class="muted small">所有检索结果按 E1、E2… 编号存入右侧证据库。左侧"上次答对 / 答错"是新工具全量评测时的结果。</p>
+    </div>
+    <div id="q-detail" class="card q-detail hidden"></div>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <aside class="panel evidence">
+    <div class="panel-head">
+      <h2>证据库</h2>
+      <span id="ev-count" class="muted small"></span>
+    </div>
+    <p class="hint">检索到的论文、段落和章节按出现顺序编号；作答引用的条目会高亮。点击条目展开全文。</p>
+    <div id="ev-list" class="ev-list"></div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

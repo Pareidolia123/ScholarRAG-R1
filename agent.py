@@ -5,6 +5,7 @@
     相当于把 ChainOfRAG 的拆解和充分性判断交给模型自己写在工具参数里，阶段 4 的学生模型学的也是这一步。
 """
 import json
+import re
 import time
 
 from llm import chat
@@ -86,7 +87,7 @@ def call_tool(store, name, args):
     return search_chunks(store, args["query"], args["paper_id"])
 
 
-def check_support(question, answer, items):
+def check_support(question, answer, items, chat=chat):
     """引用校验：被引用的证据是否支撑答案。只记录结果，不改答案"""
     evidence = "\n\n".join(format_item(e) for e in items) or "(none)"
     msg, usage = chat([{"role": "user", "content": CHECK.format(question=question, answer=answer, evidence=evidence)}],
@@ -94,10 +95,19 @@ def check_support(question, answer, items):
     return json.loads(msg["content"]), usage
 
 
-def run(q):
+def steps(q, chat=chat):
+    """
+    逐步解一道题，每次模型回复、每次工具调用之后产出一个事件，网页演示用它实时展示过程：
+        start  开题时编入证据库的锚点论文
+        model  一次模型回复：思考过程（思考模型才有）、文字说明、决定调用的工具和参数
+        tool   一次工具调用返回的证据条目（没有条目时给出工具返回的原文，如章节列表）
+        done   完整记录，与 run 的返回值相同
+    chat 是调用模型的函数，默认用 llm.py 里按环境变量选的模型。
+    """
     start = time.time()
     store = EvidenceStore()
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_message(store, q)}]
+    yield {"event": "start", "evidence": list(store.items.values())}
     usage = {"prompt": 0, "completion": 0}
     n_calls = 0
     for step in range(1, MAX_STEPS + 1):
@@ -106,10 +116,14 @@ def run(q):
             messages.append({"role": "user", "content": LAST_STEP})
         msg, u = chat(messages, [ANSWER] if last else [SEARCH_PAPERS, SEARCH_CHUNKS, READ_SECTION, ANSWER],
                       tool_choice=FORCE_ANSWER if last else None)
+        thinking = msg.pop("reasoning", "")
         usage = {k: usage[k] + u[k] for k in usage}
         messages.append(msg)
         calls = msg.get("tool_calls", [])
         n_calls += len(calls)
+        yield {"event": "model", "step": step, "last": last, "thinking": thinking, "content": msg["content"], "usage": u,
+               "calls": [{"id": tc["id"], "name": tc["function"]["name"], "args": json.loads(tc["function"]["arguments"])}
+                         for tc in calls]}
         final = next((tc for tc in calls if tc["function"]["name"] == "answer"), None)
         if final or last:
             break
@@ -118,15 +132,22 @@ def run(q):
         for tc in calls:
             result = call_tool(store, tc["function"]["name"], json.loads(tc["function"]["arguments"]))
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": result})
+            ids = re.findall(r"^\[(E\d+)\]", result, re.M)
+            yield {"event": "tool", "step": step, "id": tc["id"], "evidence": [store.items[i] for i in ids],
+                   "text": "" if ids else result}
 
     # DeepSeek 不严格遵守 tool_choice，最后一步仍可能不调用 answer：记为未作答（空答案，判 0 分）
     args = json.loads(final["function"]["arguments"]) if final else {"answer": "", "evidence": []}
     answer, evidence = str(args["answer"]), args["evidence"]
-    verdict, u = check_support(q["question"], answer, [store.items[e] for e in evidence if e in store.items])
+    verdict, u = check_support(q["question"], answer, [store.items[e] for e in evidence if e in store.items], chat)
     usage = {k: usage[k] + u[k] for k in usage}
-    return {
+    yield {"event": "done", "record": {
         "uuid": q["uuid"], "tags": q["tags"], "messages": messages,
         "answer": answer, "evidence": evidence, "evidence_store": list(store.items.values()),
         "supported": verdict["supported"], "support_reason": verdict["reason"],
         "tool_calls": n_calls, "steps": step, "usage": usage, "seconds": round(time.time() - start, 1),
-    }
+    }}
+
+
+def run(q):
+    return list(steps(q))[-1]["record"]

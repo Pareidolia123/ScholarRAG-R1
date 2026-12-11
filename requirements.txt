@@ -11,3 +11,5 @@ openai
 fuzzywuzzy
 tiktoken
 python-dotenv
+fastapi
+uvicorn

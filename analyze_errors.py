@@ -50,7 +50,7 @@ Rule-based signals: gold answer verbatim in the evidence: {gold_in_store}; refer
 Trajectory (each search result truncated):
 {trajectory}
 
-Reply with a JSON object: {{"category": one of {names}, "reason": "one sentence"}}"""
+Reply with a JSON object: {{"category": one of {names}, "reason": "one sentence, without double quotes inside"}}"""
 
 
 def gold_strings(kwargs):
@@ -124,7 +124,8 @@ def analyze(r, q):
     category = rule(s)
     verdict = {"category": category, "reason": "rule"} if category else classify(r, q, s)
     return {"uuid": r["uuid"], "type": next(t for t in TYPES if t in r["tags"]), "answer": r["answer"],
-            "gold": q["evaluator"]["eval_kwargs"], **s, "source": "rule" if category else "llm", **verdict}
+            "gold": q["evaluator"]["eval_kwargs"], **s, "source": "rule" if category else "llm",
+            "category": verdict["category"], "reason": verdict["reason"]}  # 只取这两项：模型偶尔在 JSON 里多写别的键
 
 
 def report(errors, n_total, path):
