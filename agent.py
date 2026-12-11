@@ -8,7 +8,7 @@ import json
 import time
 
 from llm import chat
-from tools import EvidenceStore, format_item, paper_meta, search_chunks, search_papers
+from tools import EvidenceStore, add_paper, format_item, format_results, read_section, search_chunks, search_papers
 
 MAX_STEPS = 8  # 最后一步提示模型作答，只提供 answer 工具并按名字强制调用
 FORCE_ANSWER = {"type": "function", "function": {"name": "answer"}}
@@ -16,13 +16,14 @@ FORCE_ANSWER = {"type": "function", "function": {"name": "answer"}}
 SYSTEM = """You answer questions about AI research papers (ACL, ICLR, NeurIPS, ...) by searching a corpus of about 14,000 papers with tools.
 
 Rules:
-1. Decompose the question into sub-questions and solve them one at a time, calling exactly one tool per step. In every search call, fill `sub_question` (what this step resolves) and `missing` (what the evidence already tells you, and what is still missing).
-2. "This paper" in the question refers to the anchor paper given in the user message: read it with search_chunks using its paper_id. To find any other paper, use search_papers, then read it with search_chunks. If the anchor paper only mentions another work (a method, dataset, tool or cited paper) and the question needs details of that work, find that work's own paper with search_papers and read it.
-3. When looking for a paper from a description, the paper must match every detail of the description. If no candidate clearly matches, search again with different wording before answering.
-4. Every search result is saved as evidence with an id such as E3. Answer only from the evidence. If the evidence is insufficient, keep searching; if a search only returns evidence you already have, change your strategy instead of rephrasing the same query.
-5. The `answer` field is graded verbatim and must strictly follow the answer format, with no explanation. Write a string answer without surrounding quotes; write lists and dicts as Python literals. When the answer is a paper title, copy the title exactly as shown in the search_papers results.
-6. In `evidence`, list only the ids that actually support the answer.
-7. You have at most 8 steps; at the last step you must call answer."""
+1. Decompose the question into sub-questions and solve them one at a time, calling exactly one tool per step. In every search or read call, fill `sub_question` (what this step resolves) and `missing` (what the evidence already tells you, and what is still missing).
+2. "This paper" in the question refers to the anchor paper given in the user message: read it with search_chunks or read_section using its paper_id. To find any other paper, use search_papers, then read it. If the anchor paper only mentions another work (a method, dataset, tool or cited paper) and the question needs details of that work, find that work's own paper with search_papers and read it.
+3. search_chunks returns a few relevant passages. Use read_section when you need a whole section, e.g. to list every item of a kind, to see a full table of results described in text, or to count references ("References" gives the numbered reference list). Authors, venue, page count and PDF link of a paper are shown with it in search_papers results and for the anchor paper; affiliations and emails are only in the paper's title block (often its first section).
+4. When looking for a paper from a description, the paper must match every detail of the description. If no candidate clearly matches, search again with different wording before answering.
+5. Every search result is saved as evidence with an id such as E3. Answer only from the evidence. If the evidence is insufficient, keep searching; if a search only returns evidence you already have, change your strategy instead of rephrasing the same query.
+6. The `answer` field is graded verbatim and must strictly follow the answer format, with no explanation. Write a string answer without surrounding quotes; write lists and dicts as Python literals. When the answer is a paper title, copy the title exactly as shown in the search_papers results.
+7. In `evidence`, list only the ids that actually support the answer.
+8. You have at most 8 steps; at the last step you must call answer."""
 
 NUDGE = "Call a tool: keep searching, or call answer if the evidence is sufficient."
 LAST_STEP = "This is the last step: call answer now with the best answer the evidence supports."
@@ -45,35 +46,43 @@ def tool(name, description, properties, required):
 
 
 STEP_ARGS = {
-    "sub_question": {"type": "string", "description": "The sub-question this search resolves."},
+    "sub_question": {"type": "string", "description": "The sub-question this step resolves."},
     "missing": {"type": "string", "description": "What the evidence so far already tells you, and what is still missing."},
-    "query": {"type": "string", "description": "The search query."},
 }
-SEARCH_PAPERS = tool("search_papers", "Search papers by title, abstract and keywords. Returns the top 10 papers.", {
-    **STEP_ARGS,
+QUERY = {"query": {"type": "string", "description": "The search query."}}
+SEARCH_PAPERS = tool("search_papers", "Search papers by title, abstract and keywords. Returns the top 10 papers with their metadata.", {
+    **STEP_ARGS, **QUERY,
     "conference": {"type": "string", "description": "Restrict the search to one conference, e.g. acl2023. Omit to search all papers."},
 }, ["sub_question", "missing", "query"])
 SEARCH_CHUNKS = tool("search_chunks", "Search passages inside one paper. Returns the top 3 passages.", {
-    **STEP_ARGS,
+    **STEP_ARGS, **QUERY,
     "paper_id": {"type": "string", "description": "The paper_id of the paper to search in."},
 }, ["sub_question", "missing", "query", "paper_id"])
+READ_SECTION = tool("read_section", "Read a whole section of one paper, including its subsections (at most 3,000 words). "
+                    "If no section matches, returns the paper's section titles.", {
+    **STEP_ARGS,
+    "paper_id": {"type": "string", "description": "The paper_id of the paper to read."},
+    "section": {"type": "string", "description": 'Section title or part of it, e.g. "Experiments", "4.2" or "References".'},
+}, ["sub_question", "missing", "paper_id", "section"])
 ANSWER = tool("answer", "Submit the final answer.", {
     "answer": {"type": "string", "description": "The final answer, strictly in the required answer format, without explanation."},
     "evidence": {"type": "array", "items": {"type": "string"}, "description": 'Ids of the evidence supporting the answer, e.g. ["E2", "E5"].'},
 }, ["answer", "evidence"])
 
 
-def user_message(q):
-    anchors = "\n".join(f"- paper_id={p} | {paper_meta[p]['title']} | {paper_meta[p]['conference']}"
-                        for p in q["anchor_pdf"]) or "none"
+def user_message(store, q):
+    """锚点论文连同元数据一起编入证据库，"这篇论文有几页"之类的问题可以直接引用"""
+    anchors = format_results([add_paper(store, p) for p in q["anchor_pdf"]]) if q["anchor_pdf"] else "none"
     scope = f"conference={q['conference'][0]}" if q["conference"] else "all conferences (omit the conference argument)"
     return (f"Question: {q['question']}\nAnswer format: {q['answer_format']}\n"
-            f"Anchor paper (\"this paper\"):\n{anchors}\nSearch scope for search_papers: {scope}")
+            f"Anchor paper (\"this paper\"), already saved as evidence:\n{anchors}\nSearch scope for search_papers: {scope}")
 
 
 def call_tool(store, name, args):
     if name == "search_papers":
         return search_papers(store, args["query"], args.get("conference"))
+    if name == "read_section":
+        return read_section(store, args["paper_id"], args["section"])
     return search_chunks(store, args["query"], args["paper_id"])
 
 
@@ -88,14 +97,14 @@ def check_support(question, answer, items):
 def run(q):
     start = time.time()
     store = EvidenceStore()
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_message(q)}]
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_message(store, q)}]
     usage = {"prompt": 0, "completion": 0}
     n_calls = 0
     for step in range(1, MAX_STEPS + 1):
         last = step == MAX_STEPS
         if last:
             messages.append({"role": "user", "content": LAST_STEP})
-        msg, u = chat(messages, [ANSWER] if last else [SEARCH_PAPERS, SEARCH_CHUNKS, ANSWER],
+        msg, u = chat(messages, [ANSWER] if last else [SEARCH_PAPERS, SEARCH_CHUNKS, READ_SECTION, ANSWER],
                       tool_choice=FORCE_ANSWER if last else None)
         usage = {k: usage[k] + u[k] for k in usage}
         messages.append(msg)
