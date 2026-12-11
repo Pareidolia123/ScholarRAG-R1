@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from agent import MAX_STEPS, run
 from airqa_data import load_questions
 from build_index import AIRQA_DIR
-from llm import MODEL
+from llm import MODEL, PROVIDER, PROVIDERS
 
 sys.path.insert(0, "data/AirQA")  # 官方评测代码 data/AirQA/evaluation
 from evaluation.evaluator import evaluate_airqa  # noqa: E402
@@ -44,7 +44,7 @@ def avg(values):
 def summarize(records, elapsed):
     commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
     lines = [f"- commit `{commit}`；命令 `python {' '.join(sys.argv)}`",
-             f"- 模型 {MODEL}，temperature=0，最多 {MAX_STEPS} 步；准确率用 AirQA 官方 evaluate_airqa 判分",
+             f"- 模型 {MODEL}（LLM_PROVIDER={PROVIDER}，额外参数 {PROVIDERS[PROVIDER][3]}），temperature=0，最多 {MAX_STEPS} 步；准确率用 AirQA 官方 evaluate_airqa 判分",
              "",
              "| 题型 | 题数 | 准确率 | 引用支撑率 | 平均工具调用 | 平均 token |",
              "| --- | --- | --- | --- | --- | --- |"]

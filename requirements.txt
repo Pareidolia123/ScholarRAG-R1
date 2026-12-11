@@ -10,3 +10,4 @@ langchain-text-splitters
 openai
 fuzzywuzzy
 tiktoken
+python-dotenv
