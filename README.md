@@ -11,6 +11,10 @@
 | `build_index.py` | 建索引 |
 | `test_retrieval.py` | 检索层测试 |
 | `run_retrieval.sh` | 一键运行阶段 1 实验，结果写到 `results/retrieval/` |
+| `llm.py` | 调用 DeepSeek（OpenAI 兼容接口，支持函数调用） |
+| `tools.py` | agent 的检索工具 search_papers / search_chunks 和证据库 |
+| `agent.py` | agent 循环（函数调用）+ 作答 + 引用校验 |
+| `run_agent.py` | 批量运行 agent，用 AirQA 官方判分函数评测，结果写到 `results/agent/` |
 
 ## 运行阶段 1
 
@@ -20,3 +24,13 @@ git clone https://github.com/OpenDFM/AirQA.git data/AirQA
 (cd data/AirQA && python utils/download_utils.py --datatype metadata processed_data)
 bash run_retrieval.sh
 ```
+
+## 运行阶段 2
+
+需要先完成阶段 1 的建索引，并设置环境变量 `DEEPSEEK_API_KEY`。
+
+```bash
+python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_dev50.jsonl
+```
+
+`--counts` 依次是 single / multiple / retrieval / comprehensive 各抽几道（固定随机种子 0，只抽 text / metadata 的客观题）。
