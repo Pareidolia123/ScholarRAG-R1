@@ -95,6 +95,14 @@ def user_message(store, q):
             f"Anchor paper (\"this paper\"), already saved as evidence:\n{anchors}\nSearch scope for search_papers: {scope}")
 
 
+def parse_args(tc):
+    """DeepSeek 偶尔给出不合法的 JSON 参数，此时返回 None：检索工具回一条错误让模型重发，answer 记为未作答"""
+    try:
+        return json.loads(tc["function"]["arguments"])
+    except json.JSONDecodeError:
+        return None
+
+
 def call_tool(store, name, args):
     if name == "search_papers":
         return search_papers(store, args["query"], args.get("conference"))
@@ -141,23 +149,25 @@ def steps(q, chat=chat):
         messages.append(msg)
         calls = msg.get("tool_calls", [])
         n_calls += len(calls)
+        parsed = [parse_args(tc) for tc in calls]
         yield {"event": "model", "step": step, "last": last, "thinking": thinking, "content": msg["content"], "usage": u,
-               "calls": [{"id": tc["id"], "name": tc["function"]["name"], "args": json.loads(tc["function"]["arguments"])}
-                         for tc in calls]}
+               "calls": [{"id": tc["id"], "name": tc["function"]["name"], "args": a or {}}
+                         for tc, a in zip(calls, parsed)]}
         final = next((tc for tc in calls if tc["function"]["name"] == "answer"), None)
         if final or last:
             break
         if not calls:
             messages.append({"role": "user", "content": NUDGE})
-        for tc in calls:
-            result = call_tool(store, tc["function"]["name"], json.loads(tc["function"]["arguments"]))
+        for tc, a in zip(calls, parsed):
+            result = (call_tool(store, tc["function"]["name"], a) if a is not None
+                      else "Error: the tool arguments are not valid JSON. Call the tool again.")
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": result})
             ids = re.findall(r"^\[(E\d+)\]", result, re.M)
             yield {"event": "tool", "step": step, "id": tc["id"], "evidence": [store.items[i] for i in ids],
                    "text": "" if ids else result}
 
     # DeepSeek 不严格遵守 tool_choice，最后一步仍可能不调用 answer：记为未作答（空答案，判 0 分）
-    args = json.loads(final["function"]["arguments"]) if final else {"answer": "", "evidence": []}
+    args = (final and parse_args(final)) or {"answer": "", "evidence": []}
     answer, evidence = str(args["answer"]), args["evidence"]
     verdict, u = check_support(q["question"], answer, [store.items[e] for e in evidence if e in store.items], chat)
     usage = {k: usage[k] + u[k] for k in usage}
