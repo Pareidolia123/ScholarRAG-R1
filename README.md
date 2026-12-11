@@ -11,10 +11,11 @@
 | `build_index.py` | 建索引 |
 | `test_retrieval.py` | 检索层测试 |
 | `run_retrieval.sh` | 一键运行阶段 1 实验，结果写到 `results/retrieval/` |
-| `llm.py` | 调用 DeepSeek（OpenAI 兼容接口，支持函数调用） |
-| `tools.py` | agent 的检索工具 search_papers / search_chunks 和证据库 |
+| `llm.py` | 调用 DeepSeek 或 GLM-5.3（OpenAI 兼容接口，支持函数调用，`LLM_PROVIDER` 切换） |
+| `tools.py` | agent 的工具 search_papers（带作者、页数等元数据）/ search_chunks / read_section 和证据库 |
 | `agent.py` | agent 循环（函数调用）+ 作答 + 引用校验 |
-| `run_agent.py` | 批量运行 agent，用 AirQA 官方判分函数评测，结果写到 `results/agent/` |
+| `run_agent.py` | 批量运行 agent，用 AirQA 官方判分函数评测（主观题用 GLM-5.3 判分），结果写到 `results/agent/` |
+| `analyze_errors.py` | 错误归因：规则信号 + LLM 读轨迹，统计各类错误占比 |
 
 ## 运行阶段 1
 
@@ -34,3 +35,13 @@ python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_
 ```
 
 `--counts` 依次是 single / multiple / retrieval / comprehensive 各抽几道（固定随机种子 0，只抽 text / metadata 的客观题）。
+
+## 运行阶段 3
+
+还需要设置 `GLM_API_KEY`（主观题判分和错误归因用 GLM-5.3 思考模式）。
+
+```bash
+python run_agent.py --counts 96 94 288 85 --workers 8 --out results/agent/stage3_full563.jsonl              # 563 道客观题
+python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/stage3_subjective170.jsonl  # 170 道主观题
+LLM_PROVIDER=glm-think python analyze_errors.py results/agent/stage3_full563.jsonl                           # 错误归因
+```

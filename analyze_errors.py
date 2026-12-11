@@ -6,12 +6,14 @@
 信号：证据库里有没有标准答案（标准答案的所有字符串部分都原样出现）；有没有找到 reference 论文；是否用满 8 步。
 规则：标准答案在证据库里 -> 找到了但答案没用上；没找到 reference 论文且用满 8 步 -> 检索没找到证据；其余交给 LLM。
 输出：<轨迹去掉 .jsonl>_errors.jsonl（每道错题的信号和类别）和 _errors.md（各类占比）
+每判完一题就追加写入 _errors.jsonl；GLM 偶尔很久不返回，中断后重跑会跳过已判过的题。
 """
 import json
+import os
 import re
 import sys
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from airqa_data import load_questions
 from build_index import AIRQA_DIR
@@ -141,14 +143,16 @@ def report(errors, n_total, path):
 
 if __name__ == "__main__":
     path = sys.argv[1]
+    out = path.removesuffix(".jsonl")
     questions = {q["uuid"]: q for q in load_questions(AIRQA_DIR)}
     records = [json.loads(line) for line in open(path)]
-    wrong = [r for r in records if r["score"] < 1]
-    with ThreadPoolExecutor(8) as pool:
-        errors = list(pool.map(lambda r: analyze(r, questions[r["uuid"]]), wrong))
-    out = path.removesuffix(".jsonl")
-    with open(out + "_errors.jsonl", "w") as f:
-        f.writelines(json.dumps(e, ensure_ascii=False) + "\n" for e in errors)
+    done = {json.loads(line)["uuid"] for line in open(out + "_errors.jsonl")} if os.path.exists(out + "_errors.jsonl") else set()
+    wrong = [r for r in records if r["score"] < 1 and r["uuid"] not in done]
+    with open(out + "_errors.jsonl", "a") as f, ThreadPoolExecutor(8) as pool:
+        for future in as_completed([pool.submit(analyze, r, questions[r["uuid"]]) for r in wrong]):
+            f.write(json.dumps(future.result(), ensure_ascii=False) + "\n")
+            f.flush()
+    errors = [json.loads(line) for line in open(out + "_errors.jsonl")]
     summary = report(errors, len(records), path)
     with open(out + "_errors.md", "w") as f:
         f.write(summary)
