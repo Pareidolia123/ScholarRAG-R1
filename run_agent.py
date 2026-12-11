@@ -1,0 +1,89 @@
+"""
+批量运行 agent，用 AirQA 官方判分函数评测只涉及 text / metadata 的客观题。在仓库根目录下运行：
+
+    python run_agent.py --counts 1 1 1 1 --out results/agent/smoke4.jsonl
+    python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_dev50.jsonl
+
+输出：<out>（每题一条完整轨迹）和 <out 去掉 .jsonl>_summary.md（按题型汇总）
+"""
+import argparse
+import json
+import os
+import random
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from agent import MAX_STEPS, run
+from airqa_data import load_questions
+from build_index import AIRQA_DIR
+from llm import MODEL
+
+sys.path.insert(0, "data/AirQA")  # 官方评测代码 data/AirQA/evaluation
+from evaluation.evaluator import evaluate_airqa  # noqa: E402
+
+TYPES = ["single", "multiple", "retrieval", "comprehensive"]
+
+
+def sample(questions, counts):
+    """每种题型用固定种子 0 抽题，只取 text / metadata 的客观题（不涉及 table / image / formula）"""
+    picked = []
+    for qtype, n in zip(TYPES, counts):
+        pool = [q for q in questions if qtype in q["tags"] and "objective" in q["tags"]
+                and not set(q["tags"]) & {"table", "image", "formula"}]
+        picked += random.Random(0).sample(pool, n)
+    return picked
+
+
+def avg(values):
+    values = list(values)
+    return sum(values) / len(values)
+
+
+def summarize(records, elapsed):
+    commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+    lines = [f"- commit `{commit}`；命令 `python {' '.join(sys.argv)}`",
+             f"- 模型 {MODEL}，temperature=0，最多 {MAX_STEPS} 步；准确率用 AirQA 官方 evaluate_airqa 判分",
+             "",
+             "| 题型 | 题数 | 准确率 | 引用支撑率 | 平均工具调用 | 平均 token |",
+             "| --- | --- | --- | --- | --- | --- |"]
+    for qtype in TYPES + ["全部"]:
+        rs = [r for r in records if qtype in r["tags"] or qtype == "全部"]
+        if not rs:
+            continue
+        lines.append(f"| {qtype} | {len(rs)} | {avg(r['score'] for r in rs):.3f} | {avg(r['supported'] for r in rs):.3f} "
+                     f"| {avg(r['tool_calls'] for r in rs):.1f} | {avg(sum(r['usage'].values()) for r in rs):,.0f} |")
+    prompt = sum(r["usage"]["prompt"] for r in records)
+    completion = sum(r["usage"]["completion"] for r in records)
+    lines.append(f"\n总 token：{prompt + completion:,}（输入 {prompt:,}，输出 {completion:,}）；总耗时 {elapsed / 60:.1f} 分钟")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--counts", type=int, nargs=4, default=[1, 1, 1, 1],
+                        metavar=("SINGLE", "MULTIPLE", "RETRIEVAL", "COMPREHENSIVE"), help="每种题型抽几道")
+    parser.add_argument("--workers", type=int, default=4, help="并发线程数")
+    parser.add_argument("--out", required=True, help="轨迹输出路径，例如 results/agent/stage2_dev50.jsonl")
+    args = parser.parse_args()
+
+    questions = sample(load_questions(AIRQA_DIR), args.counts)
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    records, start = [], time.time()
+    with open(args.out, "w") as f, ThreadPoolExecutor(args.workers) as pool:
+        futures = {pool.submit(run, q): q for q in questions}
+        for future in as_completed(futures):
+            r = future.result()
+            r["score"] = evaluate_airqa(r["answer"], futures[future])
+            records.append(r)
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.flush()
+            qtype = next(t for t in TYPES if t in r["tags"])
+            print(f"[{len(records)}/{len(questions)}] {r['uuid'][:8]} {qtype:13s} score={r['score']:.0f} "
+                  f"supported={r['supported']} calls={r['tool_calls']} {r['seconds']}s | {r['answer'][:100]}", flush=True)
+
+    summary = summarize(records, time.time() - start)
+    with open(args.out.removesuffix(".jsonl") + "_summary.md", "w") as f:
+        f.write(f"# {os.path.basename(args.out).removesuffix('.jsonl')}\n\n" + summary)
+    print(summary)
