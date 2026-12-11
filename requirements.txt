@@ -1,0 +1,9 @@
+numpy
+scipy
+scikit-learn
+tqdm
+torch
+sentence-transformers
+langchain-core
+langchain-community
+langchain-text-splitters
