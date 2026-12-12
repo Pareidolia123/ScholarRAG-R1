@@ -26,11 +26,25 @@ def user_message(store, q):
 
 
 def parse_args(tc):
-    """DeepSeek 偶尔给出不合法的 JSON 参数，此时返回 None：检索工具回一条错误让模型重发，answer 记为未作答"""
+    """参数不是合法的 JSON 对象（DeepSeek 偶尔、7B 小模型常见）时返回 None：检索工具回一条错误让模型重发，answer 记为未作答"""
     try:
-        return json.loads(tc["function"]["arguments"])
+        args = json.loads(tc["function"]["arguments"])
     except json.JSONDecodeError:
         return None
+    return args if isinstance(args, dict) else None
+
+
+def run_tool(store, name, args):
+    """
+    agent 环境要接住模型的任何输出：参数不合法、缺参数、工具名或 paper_id 不存在时，把错误作为工具结果返回给模型，
+    而不是让整批评测崩掉（7B 小模型常见，GRPO 采样时也一样）。
+    """
+    if args is None:
+        return "Error: the tool arguments are not a valid JSON object. Call the tool again."
+    try:
+        return call_tool(store, name, args)
+    except Exception as e:
+        return f"Error: {type(e).__name__}: {e}. Check the tool name and its arguments, then call again."
 
 
 def call_tool(store, name, args):
@@ -42,7 +56,9 @@ def call_tool(store, name, args):
         return read_section(store, args["paper_id"], args["section"])
     if name == "find_in_paper":
         return find_in_paper(store, args["paper_id"], args["keyword"])
-    return search_chunks(store, args["query"], args["paper_id"])
+    if name == "search_chunks":
+        return search_chunks(store, args["query"], args["paper_id"])
+    raise ValueError(f"unknown tool {name}")
 
 
 def check_support(question, answer, items, chat=chat):
@@ -50,7 +66,8 @@ def check_support(question, answer, items, chat=chat):
     evidence = "\n\n".join(format_item(e) for e in items) or "(none)"
     msg, usage = chat([{"role": "user", "content": CHECK.format(question=question, answer=answer, evidence=evidence)}],
                       json_mode=True)
-    return json.loads(msg["content"]), usage
+    verdict = json.loads(msg["content"])  # json_mode 保证是 JSON；小模型可能漏字段
+    return {"supported": verdict.get("supported") is True, "reason": str(verdict.get("reason", ""))}, usage
 
 
 def steps(q, chat=chat):
@@ -92,16 +109,16 @@ def steps(q, chat=chat):
         if not calls:
             messages.append({"role": "user", "content": NUDGE})
         for tc, a in zip(calls, parsed):
-            result = (call_tool(store, tc["function"]["name"], a) if a is not None
-                      else "Error: the tool arguments are not valid JSON. Call the tool again.")
+            result = run_tool(store, tc["function"]["name"], a)
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": result})
             ids = re.findall(r"^\[(E\d+)\]", result, re.M)
             yield {"event": "tool", "step": step, "id": tc["id"], "evidence": [store.items[i] for i in ids],
                    "text": "" if ids else result}
 
     # DeepSeek 不严格遵守 tool_choice，最后一步仍可能不调用 answer：记为未作答（空答案，判 0 分）
-    args = (final and parse_args(final)) or {"answer": "", "evidence": []}
-    answer, evidence = str(args["answer"]), args["evidence"]
+    args = (final and parse_args(final)) or {}
+    answer = str(args.get("answer", ""))
+    evidence = [str(e) for e in args.get("evidence", [])] if isinstance(args.get("evidence"), list) else []
     verdict, u = check_support(q["question"], answer, [store.items[e] for e in evidence if e in store.items], chat)
     usage = {k: usage[k] + u[k] for k in usage}
     yield {"event": "done", "record": {
