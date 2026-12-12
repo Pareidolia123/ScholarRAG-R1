@@ -12,7 +12,9 @@
 | `test_retrieval.py` | 检索层测试 |
 | `run_retrieval.sh` | 一键运行阶段 1 实验，结果写到 `results/retrieval/` |
 | `llm.py` | 调用 DeepSeek 或 GLM-5.3（OpenAI 兼容接口，支持函数调用，`LLM_PROVIDER` 切换） |
-| `tools.py` | agent 的工具 search_papers（带作者、页数等元数据）/ search_chunks / read_section 和证据库 |
+| `tools.py` | agent 的工具和证据库：search_papers（带作者、页数等元数据）/ search_fulltext（全文找论文）/ search_chunks / read_section（含 PDF 首页、超链接、带 paper_id 的参考文献）/ find_in_paper（关键词精确查找） |
+| `pdf_text.py` | 从 AirQA 的 HuggingFace 数据集下载 PDF，取每页文字和超链接并缓存到 `data/pdf_text/` |
+| `ref_links.py` | 参考文献条目按标题对应到语料里的论文 |
 | `agent.py` | agent 循环（函数调用）+ 作答 + 引用校验 |
 | `run_agent.py` | 批量运行 agent，用 AirQA 官方判分函数评测（主观题用 GLM-5.3 判分），结果写到 `results/agent/` |
 | `analyze_errors.py` | 错误归因：规则信号 + LLM 读轨迹，统计各类错误占比 |
@@ -45,7 +47,10 @@ python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_
 python run_agent.py --counts 96 94 288 85 --workers 8 --out results/agent/stage3_full563.jsonl              # 563 道客观题
 python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/stage3_subjective170.jsonl  # 170 道主观题
 LLM_PROVIDER=glm-think python analyze_errors.py results/agent/stage3_full563.jsonl                           # 错误归因
+python pdf_text.py   # 可选：预下载 733 道题涉及的 890 篇论文的 PDF（否则第一次用到时下载）
 ```
+
+563 道客观题：基线 0.750 → 元数据 + 读章节 0.792 → 检索改进 0.829，详见 `docs/PLAN.md` 阶段 3。
 
 ## 网页演示
 

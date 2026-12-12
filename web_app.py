@@ -31,7 +31,7 @@ sys.path.insert(0, "data/AirQA")  # 官方评测代码 data/AirQA/evaluation
 from evaluation.evaluator import evaluate_airqa  # noqa: E402
 
 # 上次全量评测（新工具）的每题得分，在题目列表里标出对错
-LAST_RESULTS = ["results/agent/stage3_full563_tools_scores.jsonl", "results/agent/stage3_subjective170_scores.jsonl"]
+LAST_RESULTS = ["results/agent/stage3_full563_v3b_scores.jsonl", "results/agent/stage3_subjective170_scores.jsonl"]
 
 questions = {q["uuid"]: q for q in load_questions(AIRQA_DIR) if not set(q["tags"]) & {"table", "image", "formula"}}
 last_scores = {r["uuid"]: r["score"] for path in LAST_RESULTS for r in map(json.loads, open(path))}
