@@ -8,6 +8,8 @@ import json
 import re
 import time
 
+from openai import BadRequestError
+
 from llm import chat
 from tools import (EvidenceStore, add_paper, find_in_paper, format_item, format_results, read_section, search_chunks,
                    search_fulltext, search_papers)
@@ -138,12 +140,15 @@ def steps(q, chat=chat):
     yield {"event": "start", "evidence": list(store.items.values())}
     usage = {"prompt": 0, "completion": 0}
     n_calls = 0
+    final = None
     for step in range(1, MAX_STEPS + 1):
         last = step == MAX_STEPS
         if last:
             messages.append({"role": "user", "content": LAST_STEP})
-        msg, u = chat(messages, [ANSWER] if last else TOOLS,
-                      tool_choice=FORCE_ANSWER if last else None)
+        try:
+            msg, u = chat(messages, [ANSWER] if last else TOOLS, tool_choice=FORCE_ANSWER if last else None)
+        except BadRequestError:  # 本地模型（vLLM）的上下文超过 max-model-len：停止，按未作答处理
+            break
         thinking = msg.pop("reasoning", "")
         usage = {k: usage[k] + u[k] for k in usage}
         messages.append(msg)

@@ -9,11 +9,15 @@ load_dotenv()  # 读取仓库根目录 .env 中的 key（.env 在 .gitignore 里
 # 名称 -> (base_url, 模型, key 的环境变量名, 额外请求参数)
 # GLM-5.3 的思考无法关闭：glm 用 reasoning_effort=low（几乎不思考，与 deepseek-chat 可比），glm-think 用默认思考
 # deepseek-think（deepseek-reasoner）会返回思考过程，网页演示用来展示
+# deepseek-sample 用 temperature=0.7 给训练题多次采样轨迹（其余默认 temperature=0）
+# qwen 是本地 vLLM 服务（阶段 4），服务端和客户端用同一个环境变量 VLLM_API_KEY 作口令；每轮最多生成 2048 token
 PROVIDERS = {
     "deepseek": ("https://api.deepseek.com", "deepseek-chat", "DEEPSEEK_API_KEY", {}),
+    "deepseek-sample": ("https://api.deepseek.com", "deepseek-chat", "DEEPSEEK_API_KEY", {"temperature": 0.7}),
     "deepseek-think": ("https://api.deepseek.com", "deepseek-reasoner", "DEEPSEEK_API_KEY", {}),
     "glm": ("https://api.z.ai/api/paas/v4", "glm-5.3", "GLM_API_KEY", {"reasoning_effort": "low"}),
     "glm-think": ("https://api.z.ai/api/paas/v4", "glm-5.3", "GLM_API_KEY", {}),
+    "qwen": ("http://localhost:8000/v1", "Qwen2.5-7B-Instruct", "VLLM_API_KEY", {"max_tokens": 2048}),
 }
 
 
@@ -30,14 +34,14 @@ class LLM:
         tool_choice 用于强制调用指定工具；json_mode 让模型输出 JSON 对象。
         思考模型（如 GLM-5.3）的思考过程放在消息的 reasoning 字段，追加到 messages 之前要取走。
         """
-        kwargs = dict(self.extra)
+        kwargs = {"temperature": 0, **self.extra}
         if tools:
             kwargs["tools"] = tools
         if tool_choice:
             kwargs["tool_choice"] = tool_choice
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
-        resp = self.client.chat.completions.create(model=self.model, messages=messages, temperature=0, **kwargs)
+        resp = self.client.chat.completions.create(model=self.model, messages=messages, **kwargs)
         msg = resp.choices[0].message
         out = {"role": "assistant", "content": msg.content or ""}
         if getattr(msg, "reasoning_content", None):
