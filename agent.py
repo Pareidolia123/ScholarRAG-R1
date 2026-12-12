@@ -66,7 +66,10 @@ def check_support(question, answer, items, chat=chat):
     evidence = "\n\n".join(format_item(e) for e in items) or "(none)"
     msg, usage = chat([{"role": "user", "content": CHECK.format(question=question, answer=answer, evidence=evidence)}],
                       json_mode=True)
-    verdict = json.loads(msg["content"])  # json_mode 保证是 JSON；小模型可能漏字段
+    try:  # json_mode 下 DeepSeek 偶尔在 JSON 对象后多输出内容，只取第一个对象；小模型可能漏字段或给不出 JSON
+        verdict = json.JSONDecoder().raw_decode(msg["content"].strip())[0]
+    except json.JSONDecodeError:
+        verdict = {}
     return {"supported": verdict.get("supported") is True, "reason": str(verdict.get("reason", ""))}, usage
 
 
