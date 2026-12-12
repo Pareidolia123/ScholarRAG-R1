@@ -18,6 +18,7 @@
 | `agent.py` | agent 循环（函数调用）+ 作答 + 引用校验 |
 | `run_agent.py` | 批量运行 agent，用 AirQA 官方判分函数评测（主观题用 GLM-5.3 判分），结果写到 `results/agent/` |
 | `analyze_errors.py` | 错误归因：规则信号 + LLM 读轨迹，统计各类错误占比 |
+| `judge.py` | AirQA 官方判分；主观题 LLM 判分改用 `llm.py` 的模型（GLM-5.3 默认思考）并记录判分 token |
 | `web_app.py`、`web/` | 网页演示：选题、填写模型接口，实时展示每一步检索、判断和作答过程 |
 
 ## 运行阶段 1
@@ -41,16 +42,16 @@ python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_
 
 ## 运行阶段 3
 
-还需要设置 `GLM_API_KEY`（主观题判分和错误归因用 GLM-5.3 思考模式）。
+还需要设置 `GLM_API_KEY`（主观题判分用 GLM-5.3 默认思考，错误归因用低思考等级）。
 
 ```bash
 python run_agent.py --counts 96 94 288 85 --workers 8 --out results/agent/stage3_full563.jsonl              # 563 道客观题
 python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/stage3_subjective170.jsonl  # 170 道主观题
-LLM_PROVIDER=glm-think python analyze_errors.py results/agent/stage3_full563.jsonl                           # 错误归因
+LLM_PROVIDER=glm python analyze_errors.py results/agent/stage3_full563.jsonl                                 # 错误归因（GLM 低思考等级即可）
 python pdf_text.py   # 可选：预下载 733 道题涉及的 890 篇论文的 PDF（否则第一次用到时下载）
 ```
 
-563 道客观题：基线 0.750 → 元数据 + 读章节 0.792 → 检索改进 0.829，详见 `docs/PLAN.md` 阶段 3。
+563 道客观题：基线 0.750 → 元数据 + 读章节 0.792 → 检索改进 0.829；170 道主观题 0.806 → 0.824。详见 `docs/PLAN.md` 阶段 3。
 
 ## 网页演示
 

@@ -1,6 +1,6 @@
 """
 AirQA 官方判分 evaluate_airqa，其中主观题 LLM 判分调用模型的那一步换成 llm.py 的模型，usage 累计判分用掉的 token。
-判分模型用 glm-think（GLM-5.3 默认思考，每题约 0.003 美元）。试过 glm（reasoning_effort=low）：
+判分模型用 glm-think（GLM-5.3 默认思考，每题输出约 2 千 token、约 0.01 美元）。试过 glm（reasoning_effort=low）：
 重判 170 道主观题只有 86% 与思考模式一致，分数 0.806 → 0.688，判得明显偏严，不用。
 """
 import functools
