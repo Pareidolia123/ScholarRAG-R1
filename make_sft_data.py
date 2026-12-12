@@ -6,6 +6,7 @@
 只保留答对的轨迹（score == 1），每题最多 2 条，工具调用少的优先；工具参数不是合法 JSON 的轨迹丢掉。
 assistant 的工具调用直接写成 Qwen2.5 原生的 hermes 格式（<tool_call>{"name", "arguments"}</tool_call>），
 与 vLLM 推理时 Qwen 的对话模板一致；工具返回用 role=tool，ms-swift 的 hermes 模板会把连续的工具返回合并成一轮。
+ms-swift 要求 user / assistant 交替，工具返回算 user 轮，所以紧跟在工具返回后的用户消息（最后一步的"现在作答"提示）去掉。
 """
 import json
 import sys
@@ -25,6 +26,8 @@ def assistant_text(m):
 def convert(record):
     messages = []
     for m in record["messages"]:
+        if m["role"] == "user" and messages[-1]["role"] == "tool":
+            continue
         if m["role"] == "assistant":
             messages.append({"role": "assistant", "content": assistant_text(m)})
         else:
