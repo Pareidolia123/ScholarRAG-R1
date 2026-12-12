@@ -1,0 +1,58 @@
+"""
+把 DeepSeek 在训练题上的轨迹转成 ms-swift 的 SFT 数据（jsonl，每行 {"tools", "messages"}）。在仓库根目录下运行：
+
+    python make_sft_data.py <输出 jsonl> <轨迹 jsonl>...
+
+只保留答对的轨迹（score == 1），每题最多 2 条，工具调用少的优先；工具参数不是合法 JSON 的轨迹丢掉。
+assistant 的工具调用直接写成 Qwen2.5 原生的 hermes 格式（<tool_call>{"name", "arguments"}</tool_call>），
+与 vLLM 推理时 Qwen 的对话模板一致；工具返回用 role=tool，ms-swift 的 hermes 模板会把连续的工具返回合并成一轮。
+"""
+import json
+import sys
+from collections import defaultdict
+
+from agent_prompts import TOOLS
+
+PER_QUESTION = 2
+
+
+def assistant_text(m):
+    calls = [json.dumps({"name": tc["function"]["name"], "arguments": json.loads(tc["function"]["arguments"])},
+                        ensure_ascii=False) for tc in m.get("tool_calls", [])]
+    return "\n".join(([m["content"]] if m["content"] else []) + [f"<tool_call>\n{c}\n</tool_call>" for c in calls])
+
+
+def convert(record):
+    messages = []
+    for m in record["messages"]:
+        if m["role"] == "assistant":
+            messages.append({"role": "assistant", "content": assistant_text(m)})
+        else:
+            messages.append({"role": m["role"], "content": m["content"]})
+    return {"tools": TOOLS, "messages": messages}
+
+
+def valid(record):
+    try:
+        for m in record["messages"]:
+            for tc in m.get("tool_calls", []):
+                json.loads(tc["function"]["arguments"])
+    except json.JSONDecodeError:
+        return False
+    return True
+
+
+if __name__ == "__main__":
+    by_question = defaultdict(list)
+    for path in sys.argv[2:]:
+        for line in open(path):
+            r = json.loads(line)
+            if r["score"] == 1 and valid(r):
+                by_question[r["uuid"]].append(r)
+    with open(sys.argv[1], "w") as f:
+        n = 0
+        for rs in by_question.values():
+            for r in sorted(rs, key=lambda r: r["tool_calls"])[:PER_QUESTION]:
+                f.write(json.dumps(convert(r), ensure_ascii=False) + "\n")
+                n += 1
+    print(f"{len(by_question)} 道题有答对的轨迹，写出 {n} 条到 {sys.argv[1]}")
