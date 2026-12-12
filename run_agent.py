@@ -5,7 +5,7 @@
     python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_dev50.jsonl
     python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/subjective170.jsonl
 
-主观题用 AirQA 的 LLM 判分函数，判分模型固定为 GLM-5.3（默认思考），与论文用的 gpt-5-mini 不同。
+主观题用 AirQA 的 LLM 判分函数，判分模型见 judge.py（GLM-5.3 默认思考），与论文用的 gpt-5-mini 不同。
 
 输出：<out>（每题一条完整轨迹）和 <out 去掉 .jsonl>_summary.md（按题型汇总）
 """
@@ -22,8 +22,6 @@ from agent import MAX_STEPS, run
 from airqa_data import load_questions
 from build_index import AIRQA_DIR
 from llm import MODEL, PROVIDER, PROVIDERS
-
-sys.path.insert(0, "data/AirQA")  # 官方评测代码 data/AirQA/evaluation
 
 TYPES = ["single", "multiple", "retrieval", "comprehensive"]
 
@@ -77,13 +75,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="轨迹输出路径，例如 results/agent/stage2_dev50.jsonl")
     args = parser.parse_args()
 
-    judge = ""
-    if args.subjective:
-        # AirQA 的 LLM 判分函数从环境变量读取接口地址和 key，并在导入时读取 DEFAULT_LLM_MODEL，所以要在导入之前设置
-        base_url, judge_model, key_env, _ = PROVIDERS["glm-think"]
-        os.environ.update(OPENAI_BASE_URL=base_url, OPENAI_API_KEY=os.environ[key_env], DEFAULT_LLM_MODEL=judge_model)
-        judge = f"，主观题判分模型 {judge_model}（默认思考）"
-    from evaluation.evaluator import evaluate_airqa
+    from judge import JUDGE_NAME, evaluate_airqa, usage as judge_usage  # 导入时替换 AirQA 判分调用的模型
 
     questions = sample(load_questions(AIRQA_DIR), args.counts, "subjective" if args.subjective else "objective")
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
@@ -99,6 +91,8 @@ if __name__ == "__main__":
             print(f"[{len(records)}/{len(questions)}] {r['uuid'][:8]} {qtype:13s} score={r['score']:.2g} "
                   f"supported={r['supported']} calls={r['tool_calls']} {r['seconds']}s | {r['answer'][:100]}", flush=True)
 
+    judge = (f"，主观题判分模型 {JUDGE_NAME}，判分 token：输入 {judge_usage['prompt']:,}，输出 {judge_usage['completion']:,}"
+             if args.subjective else "")
     summary = summarize(records, time.time() - start, judge)
     with open(args.out.removesuffix(".jsonl") + "_summary.md", "w") as f:
         f.write(f"# {os.path.basename(args.out).removesuffix('.jsonl')}\n\n" + summary)

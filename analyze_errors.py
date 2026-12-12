@@ -1,7 +1,10 @@
 """
 错误归因：先用规则算三个信号，再让 LLM 读轨迹，把规则判不了的错题分到四类里。在仓库根目录下运行：
 
-    LLM_PROVIDER=glm-think python analyze_errors.py <轨迹 jsonl>
+    LLM_PROVIDER=glm python analyze_errors.py <轨迹 jsonl>
+
+用 glm（reasoning_effort=low）即可：0.792 版 16 道由 glm-think 归因的错题，glm 判出 15 道相同，费用约为五分之一
+（思考模式每题输出约 4,700 token）。阶段 3 前两次归因（基线、0.792 版）用的是 glm-think。
 
 信号：证据库里有没有标准答案（标准答案的所有字符串部分都原样出现）；有没有找到 reference 论文；是否用满 8 步。
 规则：标准答案在证据库里 -> 找到了但答案没用上；没找到 reference 论文且用满 8 步 -> 检索没找到证据；其余交给 LLM。
@@ -17,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from airqa_data import load_questions
 from build_index import AIRQA_DIR
-from llm import MODEL, chat
+from llm import MODEL, PROVIDER, chat
 
 # 与 agent.py / run_agent.py 一致；不直接导入它们，因为导入 agent 会加载检索索引
 MAX_STEPS = 8
@@ -131,7 +134,7 @@ def analyze(r, q):
 def report(errors, n_total, path):
     lines = [f"# 错误归因：{path}", "",
              f"- 共 {n_total} 题，错 {len(errors)} 题；规则判定 {sum(e['source'] == 'rule' for e in errors)} 题，"
-             f"其余由 {MODEL} 读轨迹判定（命令 `python {' '.join(sys.argv)}`）",
+             f"其余由 {MODEL}（LLM_PROVIDER={PROVIDER}）读轨迹判定（命令 `python {' '.join(sys.argv)}`）",
              f"- 信号：标准答案在证据库里 {sum(e['gold_in_store'] is True for e in errors)} 题；"
              f"没找到 reference 论文 {sum(e['ref_found'] is False for e in errors)} 题；用满 {MAX_STEPS} 步 {sum(e['used_all_steps'] for e in errors)} 题",
              "", "| 类别 | " + " | ".join(TYPES) + " | 合计 | 占错题 |", "| --- " * (len(TYPES) + 3) + "|"]
