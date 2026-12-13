@@ -16,7 +16,7 @@ from swift.rewards import ORM, orms
 from swift.rollout.multi_turn import MultiTurnScheduler, multi_turns
 
 TOOLS_URL = "http://127.0.0.1:8100"
-MAX_CHARS = 60000  # 对话超过约 1.6 万 token 后不再接工具结果，只让模型作答，保证不超过 --vllm_max_model_len
+MAX_CHARS = 40000  # 超过后不再接工具结果，只让模型作答。60000 时有对话超过 --vllm_max_model_len（24576），vLLM 报 max_tokens=0 崩溃：系统提示里的工具定义不计入，有的文本约 2.5 字符一个 token
 OUT_OF_BUDGET = "The context budget is used up: call answer now with the evidence you have."
 
 
