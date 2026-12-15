@@ -15,6 +15,7 @@ print("| 模型 | " + " | ".join(TYPES) + " | 合计 |")
 print("| --- " * 6 + "|")
 for path in sys.argv[1:]:
     rows = [r for r in map(json.loads, open(path)) if r["type"] != "retrieval" or r["uuid"] in held_out]
-    acc = [sum(r["score"] for r in rows if r["type"] == t) / sum(r["type"] == t for r in rows) for t in TYPES]
-    total = sum(r["score"] for r in rows) / len(rows)
+    counts = [sum(r["type"] == t for r in rows) for t in TYPES]
+    acc = [round(sum(r["score"] for r in rows if r["type"] == t) / n, 3) for t, n in zip(TYPES, counts)]
+    total = sum(a * n for a, n in zip(acc, counts)) / len(rows)
     print(f"| {path.split('/')[-1].removesuffix('_objective_scores.jsonl')} | " + " | ".join(f"{a:.3f}" for a in acc) + f" | {total:.3f} |")

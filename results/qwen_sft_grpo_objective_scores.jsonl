@@ -1,11 +1,11 @@
 {"uuid": "0bed04d1-ac96-52ff-becb-4840138e3c34", "type": "single", "score": 1.0, "supported": true, "tool_calls": 1, "steps": 1, "answer": "48"}
 {"uuid": "1da02b38-bb41-56ae-b3cb-2101f2ea9095", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "CMU"}
-{"uuid": "fe64bb38-1b46-53c8-b82b-dfc2acf75c2e", "type": "single", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "['hhu4zu@virginia.edu']"}
+{"uuid": "fe64bb38-1b46-53c8-b82b-dfc2acf75c2e", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"hhu4zu@virginia.edu\", \"qiao.jin@nih.gov\"]"}
 {"uuid": "13c85a99-fac5-53e9-9c74-bf2b67a640aa", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "IMDB"}
 {"uuid": "3d64d18d-26f9-5baf-ac94-ea28b01bc658", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Peking University"}
-{"uuid": "c8457d49-b7c2-5ed3-880e-be91d064d1d8", "type": "single", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "[\"NLI\", \"QA-SRL Parser\"]"}
+{"uuid": "c8457d49-b7c2-5ed3-880e-be91d064d1d8", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "[\"NP-SpanBERT\", \"TNE-Parser\", \"QA-SRL Parser\", \"Mistral\"]"}
 {"uuid": "508113a9-27ac-5e9a-8c9d-2d595c6af1d4", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "6"}
-{"uuid": "3e2edeb1-10ae-5dc4-94e6-1be457a9985e", "type": "single", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "2"}
+{"uuid": "3e2edeb1-10ae-5dc4-94e6-1be457a9985e", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "3"}
 {"uuid": "9be4e9dc-b3b4-5082-8a85-244be8d32283", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Netherlands"}
 {"uuid": "85f81535-fc10-575c-995f-4739a4470d4b", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "https://github.com/yunchengwang/GreenKGC"}
 {"uuid": "46f3e5ad-c092-5a63-b011-2df6131506d5", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "6"}
@@ -13,13 +13,13 @@
 {"uuid": "b211f910-cd54-5e5b-b135-877454e99463", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "China"}
 {"uuid": "ef85ae29-2dcf-5ccc-a0c6-a90689ba11b5", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"Conversation\", \"Detailed Description\", \"Complex Reasoning\"], \"Complex Reasoning\""}
 {"uuid": "c100db0f-bb91-514e-af99-6c6efcf22cd3", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "39.5"}
-{"uuid": "a927fcee-f0a7-50cd-b5a7-ca8ab5c8eb23", "type": "single", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"Beihang University\", \"The University of Sydney\"]"}
+{"uuid": "a927fcee-f0a7-50cd-b5a7-ca8ab5c8eb23", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"Beihang University\", [\"The University of Sydney\", \"The Hong Kong Polytechnic University\"]]"}
 {"uuid": "c86eef72-3e3e-5fb2-b008-c97b3d33433e", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[10, 6]"}
-{"uuid": "aadd5754-71f6-5b8d-ad9e-d7d8e24975ce", "type": "single", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "WebArena: A Realistic Web Environment for Building Autonomous Agents"}
+{"uuid": "aadd5754-71f6-5b8d-ad9e-d7d8e24975ce", "type": "single", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "['Shuyan Zhou', 6, ['Pal: Program-aided language models', 'Language models of code are few-shot commonsense learners', 'Hierarchical prompting assists large language model on web navigation', 'Execution-based evaluation for open-domain code generation', 'Hierarchical control of situated agents through natural language', 'Show me more details: Discovering hierarchies of procedures from semi-structured web data']]"}
 {"uuid": "64ac92a0-9c09-513c-8e47-553c63189198", "type": "single", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 3, "answer": "4"}
-{"uuid": "b08e1a60-c67e-585f-95e4-716d76c4a58b", "type": "single", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "Yes"}
+{"uuid": "b08e1a60-c67e-585f-95e4-716d76c4a58b", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "No"}
 {"uuid": "55534d55-ed7c-5240-96a5-cde7fd739de8", "type": "single", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"Lexical Relation Classification\", \"Prompt-based Learning\"]"}
-{"uuid": "34fed469-2cc2-531c-8d93-4e318d5de7c0", "type": "single", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"HotpotQA\", \"2WikiMultihopQA\", \"MuSiQue\", \"DuReader\", \"MultiNews\"]"}
+{"uuid": "34fed469-2cc2-531c-8d93-4e318d5de7c0", "type": "single", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"HotpotQA\", \"2WikiMultihopQA\", \"MuSiQue\", \"DuReader\"]"}
 {"uuid": "2536a846-15c8-5b2a-bedf-8b878bff149a", "type": "single", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Peking University"}
 {"uuid": "dbe56b05-6b5d-5b95-8b02-6d455e8f0c75", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "5"}
 {"uuid": "ce0e09e3-1e20-594f-8dff-786c9df521dd", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Guangzhou"}
@@ -40,163 +40,163 @@
 {"uuid": "f4f09e69-4c85-581a-9bab-0ced35cccdb7", "type": "single", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"https://openreview.net/pdf/17d7d7386aa73ef75c23aeb276d806acad28b799.pdf\", \"NeurIPS 2023\"]"}
 {"uuid": "6fd27acf-04d7-50fe-95c8-c8221d2ad6ca", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[50, 10]"}
 {"uuid": "7369f690-c9b9-52d7-8698-3b38d8c2baf1", "type": "single", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[9920, 106624, 340.0, 12, 'TopicalChat']"}
-{"uuid": "79b25301-76c6-5594-9f59-76e6ea48246c", "type": "single", "score": 0.0, "supported": true, "tool_calls": 10, "steps": 4, "answer": "{\"subject\": \"soldiers\", \"predicate\": \"injured\", \"quantifier\": \"two civilians\", \"object\": \"civilians\"}"}
+{"uuid": "79b25301-76c6-5594-9f59-76e6ea48246c", "type": "single", "score": 1.0, "supported": true, "tool_calls": 10, "steps": 4, "answer": "{\"subject\": \"soldiers\", \"predicate\": \"injured\", \"quantifier\": \"two\", \"object\": \"civilians\"}"}
 {"uuid": "0b025b6f-17f4-5481-bd38-a6d95dd8ecee", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Meta Reality Lab"}
 {"uuid": "31e4f1fa-dd92-58ea-82cf-e7939ef8038d", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[225, 900]"}
-{"uuid": "3d3d6314-7069-5382-b942-830f22b0b94c", "type": "single", "score": 0.0, "supported": true, "tool_calls": 1, "steps": 1, "answer": "[\"acl2023\", \"long paper\"]"}
+{"uuid": "3d3d6314-7069-5382-b942-830f22b0b94c", "type": "single", "score": 1.0, "supported": true, "tool_calls": 1, "steps": 1, "answer": "[\"ACL 2023\", \"long paper\"]"}
 {"uuid": "9eb8dc14-f435-5774-ac7d-1bc63d5b72b4", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://giaabaoo.github.io/TPD_website/"}
 {"uuid": "0bc3aaf3-40cc-54f3-952d-1cb514653a8b", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "https://github.com/RingBDStack/GC-Bench"}
 {"uuid": "82692ec9-8ee0-59c0-950d-460dc8fcc820", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Ego4D"}
-{"uuid": "a07a5196-cd2b-53e9-885c-3f59ea6b1ac2", "type": "single", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "Yes"}
-{"uuid": "c0e96750-91fe-5f24-aee3-74ea8706654a", "type": "single", "score": 0.0, "supported": true, "tool_calls": 15, "steps": 8, "answer": "[\"pros\", \"cons\"]"}
-{"uuid": "8eee2499-a837-5f23-8c91-c820ec6e4d55", "type": "single", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Shanghai Jiao Tong University"}
-{"uuid": "5e6bfd36-657b-5b68-9ca0-e3996a37ee7b", "type": "single", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Harvard University"}
-{"uuid": "3cc9e70a-bd6b-525c-af61-4b66f9ef8a77", "type": "single", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Yaobo Liang"}
+{"uuid": "a07a5196-cd2b-53e9-885c-3f59ea6b1ac2", "type": "single", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "No"}
+{"uuid": "c0e96750-91fe-5f24-aee3-74ea8706654a", "type": "single", "score": 1.0, "supported": true, "tool_calls": 15, "steps": 8, "answer": "[\"Problem Definition\", \"Datasets & Evaluation Protocols\", \"Methods\", \"Pros and Cons\"]"}
+{"uuid": "8eee2499-a837-5f23-8c91-c820ec6e4d55", "type": "single", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "School of Artificial Intelligence, Nanjing University, China"}
+{"uuid": "5e6bfd36-657b-5b68-9ca0-e3996a37ee7b", "type": "single", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Aarhus University"}
+{"uuid": "3cc9e70a-bd6b-525c-af61-4b66f9ef8a77", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Dongyan Zhao"}
 {"uuid": "639e6c07-c357-5660-91f0-feaaad8d7cd9", "type": "single", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "ROUGE"}
 {"uuid": "ab369ade-a399-5f3a-82ba-13c02f4a91a7", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "yes"}
 {"uuid": "58bdb8e3-b1ad-5e0a-9c11-ac8b7bf63570", "type": "single", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "[10.67, 6.25]"}
 {"uuid": "91c809b3-1e3a-5f12-bf7b-47d90898f6ea", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "b.h.mucsanyi@gmail.com"}
 {"uuid": "b135917d-8cc0-5a31-a7ca-8007d58870db", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "6"}
 {"uuid": "e4b24c60-eafc-51ff-96ba-7fabb64fc15d", "type": "single", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 3, "answer": "False"}
-{"uuid": "fcd6d3f2-09de-5d8b-bcb1-21ad45eb728c", "type": "single", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "personalized"}
+{"uuid": "fcd6d3f2-09de-5d8b-bcb1-21ad45eb728c", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "general-public"}
 {"uuid": "b8efc959-7538-53b0-abbf-50b696558b49", "type": "single", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "DeepMind Control Suite"}
-{"uuid": "e1184bfe-06e5-5294-9f96-fa353008ba83", "type": "single", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "{\"Gili Lior\": [\"The Hebrew University of Jerusalem\", \"Bar-Ilan University\"], \"Yoav Goldberg\": [\"Allen Institute for AI\", \"The Hebrew University of Jerusalem\"], \"Gabriel Stanovsky\": [\"Allen Institute for AI\", \"Bar-Ilan University\"]}"}
+{"uuid": "e1184bfe-06e5-5294-9f96-fa353008ba83", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "{\"Gili Lior\": [\"Allen Institute for AI\", \"The Hebrew University of Jerusalem\"], \"Yoav Goldberg\": [\"Allen Institute for AI\", \"Bar-Ilan University\"], \"Gabriel Stanovsky\": [\"Allen Institute for AI\", \"The Hebrew University of Jerusalem\"]}"}
 {"uuid": "c1cbcf5c-632c-5424-a1ef-d9add6094746", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"Awadhi\", \"Haryanvi\", \"Tibetan\", \"Garhwali\", \"Konkani\", \"Chhattisgarhi\", \"Rajasthani\", \"Maithili\", \"Manipuri\", \"Malvi\", \"Marwari\", \"Santali\", \"Bodo\"]"}
-{"uuid": "b0a36a4d-62e5-5e4b-9814-9855543d47cb", "type": "single", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "CIFAR-10"}
+{"uuid": "b0a36a4d-62e5-5e4b-9814-9855543d47cb", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "sharpness"}
 {"uuid": "ac2bee50-307a-5f17-9320-d2779770360a", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "3"}
 {"uuid": "3ad795ab-4381-5810-a9a1-c3c80a40f1c3", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "https://github.com/UMass-Foundation-Model/CHAIC"}
 {"uuid": "891093a5-a10b-5299-a421-a77713a8886e", "type": "single", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"SimCTG\", \"SimCTG (Su et al., 2022)\", \"ACL\" ]"}
 {"uuid": "90082d94-579c-5dc2-a5c3-f9f6278857e2", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "6"}
 {"uuid": "6df645eb-d78e-56b7-be7a-8712b3ed7a75", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"word-to-word\", \"word-to-definition\", \"definition-to-definition\", \"definition-to-word\"]"}
 {"uuid": "2baffe53-b50a-51a0-b88d-bf0bc18e1b00", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "0.21"}
-{"uuid": "932ee901-050a-5ef5-bb1e-0baeff576249", "type": "single", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "8"}
-{"uuid": "15142852-7f2c-5711-b8e4-5339e6a16f6e", "type": "single", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"Enron Email Corpus\", \"New Yorker\", \"Amazon Review Subset (LAMP 3U)\"]"}
+{"uuid": "932ee901-050a-5ef5-bb1e-0baeff576249", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "9"}
+{"uuid": "15142852-7f2c-5711-b8e4-5339e6a16f6e", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "['Enron Email Corpus', 'New Yorker', 'Amazon Review Subset']"}
 {"uuid": "5d0f6bf1-1ddd-5d32-958e-07eee0636eb9", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "{\"total_dialogues\": 1330000, \"personas\": 351, \"sessions_per_persona\": 3800}"}
 {"uuid": "5741c36f-3c84-51e1-80ac-960026dfba12", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[0.35, 0.45]"}
-{"uuid": "e523227a-8276-5bd7-9bda-419df56f782d", "type": "single", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "28"}
+{"uuid": "e523227a-8276-5bd7-9bda-419df56f782d", "type": "single", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "50"}
 {"uuid": "f7c8f3fc-801a-5e50-9722-af38407a0b9d", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "[\"closed-book question answering\", \"coreference resolution\", \"natural language inference\", \"abstract summarization\", \"multi-lingual translation\", \"reading comprehension\", \"text classification\"]"}
 {"uuid": "082f325a-ee6d-5d63-9ca0-a6953640027e", "type": "single", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"Retrieval Enhancement\", \"Aspect Enhancement\", \"Joint Enhancement Transformers\"]"}
 {"uuid": "44ec0a10-6bba-59fe-836f-1079442d6e3b", "type": "single", "score": 1.0, "supported": true, "tool_calls": 1, "steps": 1, "answer": "4"}
 {"uuid": "a1fc3902-bbcd-5151-ac3b-cfd649bed022", "type": "single", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "Department of Electrical and Computer Engineering, Technion - Israel Institute of Technology"}
-{"uuid": "646bc801-d082-54bf-b3f0-5437c6fad2be", "type": "single", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "{\"question answering\": 10.6, \"autofll forms\": 9.5, \"user services\": 9.7}"}
+{"uuid": "646bc801-d082-54bf-b3f0-5437c6fad2be", "type": "single", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "{\"question answering\": 10.6, \"autofill forms\": 9.5, \"user services\": 9.7}"}
 {"uuid": "47389b0a-23c2-5a87-9ee6-cabde545a2ef", "type": "single", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "[['director', 'actor', 'player'], 'actor']"}
 {"uuid": "232fd1d1-def0-5e09-aed3-612a5dd25337", "type": "single", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Proximal Policy Optimization (PPO)"}
 {"uuid": "d45ea041-a00c-57b6-bf37-ec663aebaedd", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "University of Nottingham"}
-{"uuid": "b055054a-f026-51e0-9afb-452f89bd8ea3", "type": "single", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "1"}
+{"uuid": "b055054a-f026-51e0-9afb-452f89bd8ea3", "type": "single", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "5"}
 {"uuid": "1b488e45-fa85-52b3-81d7-282e1a443383", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "4"}
-{"uuid": "bd1fbe22-f98c-595d-92db-7a32b47feda4", "type": "single", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "University of California"}
-{"uuid": "354583f4-8367-5e41-b3a6-9b63d9e05e69", "type": "single", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "https://github.com/lovodkin93/attribute-first-then-generate"}
+{"uuid": "bd1fbe22-f98c-595d-92db-7a32b47feda4", "type": "single", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "McGill University"}
+{"uuid": "354583f4-8367-5e41-b3a6-9b63d9e05e69", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "https://aclanthology.org/2024.acl-long.182.pdf"}
 {"uuid": "04f6fcad-edd9-577c-b089-ae167567ef47", "type": "single", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "refinement"}
-{"uuid": "da9752f5-e86d-577d-a99b-88a399197e6a", "type": "single", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "[4, \"VLP-MABSA\", \"CMMT\"]"}
+{"uuid": "da9752f5-e86d-577d-a99b-88a399197e6a", "type": "single", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "[8, \"VLP-MABSA\", \"CMMT\"]"}
 {"uuid": "f94b871f-f8e7-5bcc-b646-7eb9840a95c4", "type": "single", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"in-distribution adsorbates and catalysts (ID)\", \"out-of-distribution adsorbates (OOD Ads)\", \"out-of-distribution catalysts (OOD Cat)\", \"out-of-distribution adsorbates and catalysts (OOD Both)\"]"}
 {"uuid": "e9bb0c10-8951-5d47-94af-cf65d938607b", "type": "single", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "IIIS, Tsinghua University"}
 {"uuid": "2cd0cc5e-defb-51aa-b04d-1cfead682bda", "type": "single", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"LaBSE\", [\"cosine similarity\", \"entailment probability\"]]"}
 {"uuid": "1797020c-d6b0-5909-a17b-25688d7bc433", "type": "single", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "Open"}
 {"uuid": "a24c70e9-4657-544f-aead-7f59db7b62b5", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "[\"BSD\", \"MAIA\", \"Europarl\"]"}
 {"uuid": "1a507489-7b21-5be2-a00b-a30cf98564a6", "type": "single", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"SIGMORPHON 2023 Shared Task on Interlinear Glossing\", \"https://github.com/sigmorphon/2023glossingST\"]"}
-{"uuid": "b384c73f-b916-5d13-809c-473938369a69", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"DeBERTaV3\", \"https://github.com/microsoft/DeBERTa\"]"}
-{"uuid": "6b4e8ab7-8482-55dc-ba84-ebc606c19f27", "type": "single", "score": 0.0, "supported": true, "tool_calls": 10, "steps": 8, "answer": "https://github.com/zexusun/OILCA"}
-{"uuid": "a1bcf4ae-a49c-559d-83be-7e34162877d1", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "[\"machine reading comprehension\", \"goal-oriented dialogue modeling\"]"}
+{"uuid": "b384c73f-b916-5d13-809c-473938369a69", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"DeBERTaV3-base\",\"https://github.com/microsoft/DeBERTa\"]"}
+{"uuid": "6b4e8ab7-8482-55dc-ba84-ebc606c19f27", "type": "single", "score": 1.0, "supported": true, "tool_calls": 10, "steps": 8, "answer": "https://github.com/ZexuSun/OILCA-NeurIPS23"}
+{"uuid": "a1bcf4ae-a49c-559d-83be-7e34162877d1", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "[\"Grounding Span Prediction\", \"Agent Response Generation\"]"}
 {"uuid": "7156d9cc-5b02-50d7-bb20-bdcc414b76e4", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "ALFWorld"}
-{"uuid": "835eda31-c9b0-53a8-bc45-bb5418334a61", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "[\"Penn Treebank\", \"Chinese Treebank\"]"}
-{"uuid": "14225073-8616-578e-bef7-5b63cfdaa994", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "You are an expert helpful AI assistant which follows instructions and performs desktop computer tasks as instructed. You have expert knowledge of 'Feishu' on the PC and can handle a wide range of tasks in the application using the keyboard, shortcut keys, and mouse operations. For each step, you will get one or more observation images, which are screenshots of the computer screen. Your advanced capabilities enable you to process and interpret these application screenshots and other relevant information in detail. You will receive a sequence of < event count > screenshots, corresponding descriptions of recent events, and a summary of the history of events before the last screenshot. Please summarize the events for future decision-making and also propose the most suitable subtasks to execute next, given the overall target task."}
+{"uuid": "835eda31-c9b0-53a8-bc45-bb5418334a61", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "[\"PTB\", \"CTB5.1\", \"CTB7\"]"}
+{"uuid": "14225073-8616-578e-bef7-5b63cfdaa994", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Given an input list of words, identify all triggers in the list, and categorize each of them into the predefined set of event types."}
 {"uuid": "c4048cbf-71e6-55ec-a0e9-ba082c5a2954", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 13, "steps": 8, "answer": "Gorilla"}
-{"uuid": "b2711e57-f28a-5955-9413-35717769b3c1", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "[\"MRR @ k\", \"MAP@k\"]"}
+{"uuid": "b2711e57-f28a-5955-9413-35717769b3c1", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "[\"MRR@k\", \"MAP@k\", \"precision@k\"]"}
 {"uuid": "9640f248-b594-56b4-9cc6-9b242538ee40", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "False"}
 {"uuid": "418eb1e7-9224-54f3-8146-ab0301d57974", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"Mit-b0\", 6]"}
-{"uuid": "d74c128e-d9ec-545c-b10b-d3d3116d9ec9", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "145000"}
-{"uuid": "681c2bb8-b4cf-5f2a-bd56-ae26e0bb51b6", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 11, "steps": 5, "answer": "[\"https://allenai.org/data/commonsenseqa\", \"https://leaderboard.allenai.org/open_book_qa/submissions/public\", \"https://allenai.org/data/medqa-usmle\"]"}
-{"uuid": "d017f05c-7062-526f-9b1c-8ec63bbda641", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "[\"Autocast dataset\", \"Common Crawl corpus\"]"}
+{"uuid": "d74c128e-d9ec-545c-b10b-d3d3116d9ec9", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "158000"}
+{"uuid": "681c2bb8-b4cf-5f2a-bd56-ae26e0bb51b6", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 11, "steps": 5, "answer": "[\"www.tau-nlp.org/commonsenseqa\", \"http://data.allenai.org/OpenBookQA\", \"https://github.com/jind11/MedQA\"]"}
+{"uuid": "d017f05c-7062-526f-9b1c-8ec63bbda641", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "[\"Metaculus\", \"Good Judgment Open\", \"CSET Foretell\"]"}
 {"uuid": "79cc66b6-2a03-523d-a878-6d87d876a9c5", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "National Key Research and Development Project"}
 {"uuid": "3a86e8ba-3a3c-5cd4-a799-b76cfc9b643f", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 4, "answer": "[\"HateXplain\", \"StateMask\"]"}
 {"uuid": "ea3a6252-6542-58e2-85e5-0c5274fac510", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 8, "steps": 5, "answer": "[\"GQE\", [\"Q2P\", \"Neural MLP\"]]"}
-{"uuid": "88fc505f-d156-52bc-8084-2ab7bbc5fb17", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "I2P prompts"}
+{"uuid": "88fc505f-d156-52bc-8084-2ab7bbc5fb17", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Inappropriate Image Prompts"}
 {"uuid": "432471a3-12dc-5238-99c0-67b83fe63ce9", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"Car Dealer\"]"}
 {"uuid": "e1180112-dc52-5a5c-9907-6d007f17b729", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "11"}
-{"uuid": "6f0ece87-9055-5ad9-9b89-f88c7a19d08f", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 8, "steps": 7, "answer": "{\"benchmark\": \"GLUE\", \"tasks\": [\"MRPC\", \"RTE\", \"WNLI\", \"QNLI\"]}"}
+{"uuid": "6f0ece87-9055-5ad9-9b89-f88c7a19d08f", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 8, "steps": 7, "answer": "{\"benchmark\": \"GLUE\", \"tasks\": [\"MRPC\", \"RTE\", \"CoLA\", \"SST-2\"]}"}
 {"uuid": "bd576276-efd9-5168-86f6-42937141fea4", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 11, "steps": 8, "answer": "[\"LCCC-base\",\"PchatbotW\"]"}
-{"uuid": "343baca6-bb8b-55a6-8bb4-8aaa548dc66d", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "ELQA"}
-{"uuid": "afe1dc15-35c0-54fb-8934-356aa8803efe", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"ToolBench\", \"rationale-action-final answer pairs\"]"}
-{"uuid": "d575f608-c3fc-5a6a-97ea-01443d949f57", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "4750"}
-{"uuid": "a5387805-be6f-5199-b97a-d01ece58dd35", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "[\"BERT\", \"XLNet\", \"DeBERTa\"]"}
-{"uuid": "8d7e5c06-78b8-5454-849a-57140efaa80c", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "['kBenchSyz', 20]"}
-{"uuid": "f987547b-e418-5424-8f8b-f8855bdf63cc", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"Waterbirds\", \"Waterbirds-CC\"]"}
+{"uuid": "343baca6-bb8b-55a6-8bb4-8aaa548dc66d", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "MATH"}
+{"uuid": "afe1dc15-35c0-54fb-8934-356aa8803efe", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "['ToolBench', 'instruction-solution pairs']"}
+{"uuid": "d575f608-c3fc-5a6a-97ea-01443d949f57", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "1950"}
+{"uuid": "a5387805-be6f-5199-b97a-d01ece58dd35", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "[[\"Hidden Killer\",\"TBT\"],[\"https://github.com/thunlp/HiddenKiller\",\"https://github.com/adnansirajrakin/TBT-2020\"]]"}
+{"uuid": "8d7e5c06-78b8-5454-849a-57140efaa80c", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"SWE-bench\", 438]"}
+{"uuid": "f987547b-e418-5424-8f8b-f8855bdf63cc", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"CUB\", \"Places\"]"}
 {"uuid": "699bf716-c3d2-526a-b3fc-2c1c10f5aa09", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "[\"event description\", \"triples\"]"}
 {"uuid": "108f6d70-3eec-5cb9-99ed-828c2b243731", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "https://github.com/HumanCompatibleAI/evaluating-rewards"}
 {"uuid": "896a8ab2-38ab-5ae9-95cc-2d883784e87e", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "{'SST-2': 'sequence classification', 'QQP': 'sequence classification', 'MNLI': 'natural language inference'}"}
 {"uuid": "639f4526-9d30-5840-977f-900496bc4b09", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "5"}
 {"uuid": "3e1ea082-261d-549f-88fe-2bfe6e9d7b4c", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"MEND\", \"Model Editor Networks with Gradient Decomposition\"]"}
-{"uuid": "7942e599-6cc3-59c7-89ec-2be7f578f002", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "396"}
-{"uuid": "05fe6a50-7051-527c-b2d6-3789c01319bb", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 3, "answer": "[\"Gemma 2B\",\"Gemma 7k\"]"}
-{"uuid": "830f1c03-4a94-5c36-863e-cbf523ec9785", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 4, "answer": "{\"ChatHaruhi\": 16, \"RoleLLM\": 16}"}
+{"uuid": "7942e599-6cc3-59c7-89ec-2be7f578f002", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "3166"}
+{"uuid": "05fe6a50-7051-527c-b2d6-3789c01319bb", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 3, "answer": "[\"Gemma 2B\", \"Gemma 7B\"]"}
+{"uuid": "830f1c03-4a94-5c36-863e-cbf523ec9785", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 4, "answer": "{'ChatHaruhi': 32, 'RoleLLM': 100}"}
 {"uuid": "9ceca9e2-fa5e-5eb0-80be-d8f588116c1e", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 11, "steps": 8, "answer": "https://huggingface.co/spaces/MLCommons/croissant-editor"}
-{"uuid": "9b5168ec-96c6-54ca-afba-0b40bbbb8edc", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 4, "answer": "[\"Free from Bellman Completeness: Trajectory Stitching via Model-based Return-conditioned Supervised Learning\", \"ICLR2024\"]"}
-{"uuid": "c95b6bb1-3445-5378-b465-2b4d4da30a17", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "{'L': 12, 'H': 768, 'A': 12, 'params': 125000000}"}
+{"uuid": "9b5168ec-96c6-54ca-afba-0b40bbbb8edc", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 4, "answer": "[\"Multi-Game Decision Transformers\", \"NeurIPS2022\"]"}
+{"uuid": "c95b6bb1-3445-5378-b465-2b4d4da30a17", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "{'L': 24, 'H': 1024, 'A': 16, 'params': 550000000}"}
 {"uuid": "5a15998a-846c-500d-8953-6e97fa7d745d", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "https://papers.nips.cc/paper/7181-attention-is-all-you-need"}
-{"uuid": "00b28687-3ea1-5974-a1ec-80d7f6cd3424", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "[\"Textbooks\", \"PubMed\"]"}
-{"uuid": "6167db60-98c3-5ad6-b051-9d79f76e065c", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 4, "answer": "[\"MAUVE\", \"Recall\", \"Precision\"]"}
+{"uuid": "00b28687-3ea1-5974-a1ec-80d7f6cd3424", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "[\"Wikipedia\", \"CCNet\"]"}
+{"uuid": "6167db60-98c3-5ad6-b051-9d79f76e065c", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 4, "answer": "[\"Metric Monotonicity\", \"Metric Separability\", \"Metric Linearity\", \"Metric Time Efficiency\", \"Metric Accuracy\", \"Size Robustness\", \"Imbalance Robustness\"]"}
 {"uuid": "cc9a3391-3e28-5f15-933b-1fca191d7c30", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 8, "steps": 6, "answer": "[\"QReCC\", \"https://github.com/apple/ml-qrecc\"]"}
-{"uuid": "7b686de5-958c-5d2e-bab4-2308b04cae13", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "No specific paper cited"}
+{"uuid": "7b686de5-958c-5d2e-bab4-2308b04cae13", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "ShortGPT: Layers in Large Language Models are More Redundant Than You Expect"}
 {"uuid": "99cec4b0-ca19-56bb-83a0-7a79a4a14c9d", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "{'Twitter': 0.67, 'Reddit': 0.15, '4chan': 0.18}"}
 {"uuid": "d5ea5e23-0a82-5621-9932-ff0f19a68885", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"Electra\", \"language modeling\"]"}
-{"uuid": "a0f6a1ac-45b3-5017-b320-9c698ae14d7a", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"WebQA\", \"https://github.com/google-research/webqa\"]"}
+{"uuid": "a0f6a1ac-45b3-5017-b320-9c698ae14d7a", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"CDQA\", \"https://github.com/Alibaba-NLP/CDQA\"]"}
 {"uuid": "d28d742d-3c54-5729-9aec-ff098cd5f44f", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 10, "steps": 7, "answer": "[\"LLaMA 2\"]"}
 {"uuid": "4ca40740-fa6c-50f2-b417-7a2ebfd0cc22", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "XML"}
-{"uuid": "b4dcc93d-635a-54c4-be8f-c5ec443d08db", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "42932"}
+{"uuid": "b4dcc93d-635a-54c4-be8f-c5ec443d08db", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "150000"}
 {"uuid": "d8bac6a0-2cb4-5620-ac2c-1b2b67c25d0b", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 3, "answer": "[\"TIP\", \"reasoning traces\"]"}
 {"uuid": "ea28952f-c060-5e5a-b0bc-0269aaab57fe", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"SoundStream\", \"yes\"]"}
-{"uuid": "3c770698-2830-5eea-9b03-3984091527a3", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "16"}
+{"uuid": "3c770698-2830-5eea-9b03-3984091527a3", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "0"}
 {"uuid": "6ec30967-a7aa-5ecb-8819-15e738ad4b50", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 15, "steps": 8, "answer": "BigTOM"}
-{"uuid": "3d204779-e506-5fbd-8a25-5172d94a1b6c", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"Representation Collapsing Problems in Vector Quantization\"]"}
-{"uuid": "4f7ee674-3282-554e-a59c-2f911bd5d9e0", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 11, "steps": 8, "answer": "1408"}
+{"uuid": "3d204779-e506-5fbd-8a25-5172d94a1b6c", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "['High-Fidelity Audio Compression with Improved RVQGAN', 'Vector-quantized image modeling with improved VQGAN']"}
+{"uuid": "4f7ee674-3282-554e-a59c-2f911bd5d9e0", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 11, "steps": 8, "answer": "154"}
 {"uuid": "d4098c02-cef5-5a6e-b9ec-12e068658af6", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"CSL\"]"}
-{"uuid": "74d535a9-5796-57d9-81c8-0c68e3c7188d", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 4, "answer": "5"}
-{"uuid": "7ae5178b-1fd8-5dd9-a756-3d35216557b8", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"mT5\", 2]"}
-{"uuid": "06e6f397-5d3d-5493-8d94-f40caefc91c1", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 10, "steps": 8, "answer": "Anchoring Bias"}
+{"uuid": "74d535a9-5796-57d9-81c8-0c68e3c7188d", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 4, "answer": "86"}
+{"uuid": "7ae5178b-1fd8-5dd9-a756-3d35216557b8", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"mT5\", 3]"}
+{"uuid": "06e6f397-5d3d-5493-8d94-f40caefc91c1", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 10, "steps": 8, "answer": "Compassion Fade"}
 {"uuid": "ae713f72-a3ae-5bdd-8704-f849359fe19b", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "BERT"}
 {"uuid": "79d00a52-e8f8-5cc0-af9f-385ac4139377", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "[\"English\"]"}
 {"uuid": "cbcc28d8-65cd-5208-8ef1-c4381f8a936c", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "[\"CC12M\", \"filtered YFCC\"]"}
-{"uuid": "bd3f2de4-c4a0-5ded-9bc2-b946724a04bf", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"GSM8K\", \"SVAMP\"]"}
+{"uuid": "bd3f2de4-c4a0-5ded-9bc2-b946724a04bf", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"GSM8K\", \"SVAMP\", \"ASDIV\", \"MAWPS\"]"}
 {"uuid": "d01dc0bf-ace9-5117-bd6f-8c943ddf494c", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "['Authority Bias', 'Beauty Bias']"}
-{"uuid": "8e2d5903-f8ba-5504-aa9a-43538a8536a6", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 15, "steps": 8, "answer": "SUPIR"}
-{"uuid": "a2985096-8453-5fb7-9066-6f505c734248", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 10, "steps": 5, "answer": "[[\"BART\", \"BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension\"], [\"R2C2\", \"Language Models that Seek for Knowledge: Modular Search & Generation for Dialogue and Prompt Completion\"], [\"Prefx-tuning\", \"Parameter-Efficient Multi-Task Model Fusion with Partial Linearization\"], [\"MS\", \"Combining Modular Skills in Multitask Learning\"]]"}
-{"uuid": "a7707667-5eee-5708-b4d6-3a5368b417f8", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 15, "steps": 8, "answer": "IARSum GL"}
-{"uuid": "e74fd71e-eaf4-59dc-a956-299cee5375e3", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "https://github.com/minerllabs/basalt-benchmark"}
+{"uuid": "8e2d5903-f8ba-5504-aa9a-43538a8536a6", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 15, "steps": 8, "answer": "[\"SUPIR\", \"ManIQA\"]"}
+{"uuid": "a2985096-8453-5fb7-9066-6f505c734248", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 10, "steps": 5, "answer": "[['BART', 'BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension'], ['R2C2', 'Language Models that Seek for Knowledge: Modular Search & Generation for Dialogue and Prompt Completion'], ['Prefix-Tuning', 'Prefix-Tuning: Optimizing Continuous Prompts for Generation'], ['Modular Skill', 'Combining modular skills in multitask learning']]"}
+{"uuid": "a7707667-5eee-5708-b4d6-3a5368b417f8", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 15, "steps": 8, "answer": "[\"IARSum\", \"GSum\", 2]"}
+{"uuid": "e74fd71e-eaf4-59dc-a956-299cee5375e3", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "https://minerl.io/diamond"}
 {"uuid": "ac4cbd2d-98ea-5717-acc3-00a4084623ab", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "[\"MLP\", \"STATNN\", \"NFNNP\", \"NFNHNP\", \"NFT\"]"}
-{"uuid": "f36225a8-3139-58df-843a-e89b838e1f37", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"RobertaLarge\", 7]"}
-{"uuid": "921a63d8-1cb7-5162-bc06-b9546498e519", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 2, "answer": "MBPP"}
-{"uuid": "a1f5f36d-4119-508c-8484-38d296db5e04", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"CoVoST-2\", \"University of Avignon\"]"}
+{"uuid": "f36225a8-3139-58df-843a-e89b838e1f37", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"SimCSE\", 7]"}
+{"uuid": "921a63d8-1cb7-5162-bc06-b9546498e519", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 2, "answer": "HumanEval"}
+{"uuid": "a1f5f36d-4119-508c-8484-38d296db5e04", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"CoVoST-2\", \"Facebook AI\"]"}
 {"uuid": "610ee0be-3405-58a0-8b1b-247ee6018640", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"PCQM-Contact\"]"}
-{"uuid": "37d41534-3614-5483-904d-213f07860a88", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "https://github.com/wonglab/RegalPythonLogo"}
+{"uuid": "37d41534-3614-5483-904d-213f07860a88", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "https://bit.ly/3g9361W"}
 {"uuid": "5df175e3-e99c-5eb3-8a5f-8133701c474b", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"MI-FGSM\", \"DI2-FGSM\", \"TI-FGSM\"]"}
 {"uuid": "175c78ea-6395-5e79-9bb1-7211e16b8bd6", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "Wikipedia and CCNet"}
 {"uuid": "ecef28ab-8648-51af-b77f-91d2ed598e89", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Hungry Hungry Hippos: Towards Language Modeling with State Space Models"}
-{"uuid": "1b21571b-e7e6-521d-a6b2-13b65325a958", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"ViT-S/16\", \"Facebook\"]"}
+{"uuid": "1b21571b-e7e6-521d-a6b2-13b65325a958", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"CLIP\", \"OpenAI\"]"}
 {"uuid": "460ddccb-d53b-5ec2-9a20-6739ce65da29", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "174"}
 {"uuid": "6a72002b-7dcf-55df-8a3c-3cc49ee326a3", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "[\"MAVEN-ERE\", 103193]"}
-{"uuid": "9ce8e94a-4eda-5f28-90cc-1342a03c3e51", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"-RULES-OF-THUMB\", 578000]"}
+{"uuid": "9ce8e94a-4eda-5f28-90cc-1342a03c3e51", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "[\"SOCIAL-CHEM-101\", 365000]"}
 {"uuid": "0318f9e2-625a-5fab-8933-cb1b817faee5", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "[\"LongBench\", \"Needle-in-a-Haystack (NIAH)\"]"}
 {"uuid": "f97e22e2-d4b4-5141-80e6-7270a2a9b9cc", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "[\"CommonCrawl\", \"C4\", \"Github\", \"Wikipedia\", \"Books\", \"ArXiv\", \"StackExchange\"]"}
-{"uuid": "dcd9e737-6a5f-519f-8357-0a0e6d002c1e", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "[\"TAT-Conv\", \"TAT-Web\"]"}
-{"uuid": "3bec1f83-7dfa-5650-81b5-f70d0aaf5232", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 5, "answer": "[\"MT-Bench\"]"}
+{"uuid": "dcd9e737-6a5f-519f-8357-0a0e6d002c1e", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "[\"IN22-Wiki\",\"IN22-Web\"]"}
+{"uuid": "3bec1f83-7dfa-5650-81b5-f70d0aaf5232", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 5, "answer": "[\"AlpacaEval\", \"MT-Bench\"]"}
 {"uuid": "60ef8ee5-97de-59a7-8c22-9fa45df8d152", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "Subtask 3"}
-{"uuid": "9a6dbbf5-4323-506d-aa1d-fbcbed930d35", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"Legal-LUKE\", [\"legal entity recognition\"]]"}
-{"uuid": "383909ad-dc1d-5f60-ade6-46bea6e7c62b", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "{\"datasets\": [\"EuroSAT\", \"SVHN\"], \"same_datasets\": true}"}
+{"uuid": "9a6dbbf5-4323-506d-aa1d-fbcbed930d35", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "[\"LUKE\", [\"entity typing\", \"relation classification\", \"named entity recognition\", \"cloze-style question answering\", \"extractive question answering\"]]"}
+{"uuid": "383909ad-dc1d-5f60-ade6-46bea6e7c62b", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "{\"datasets\": [\"Cars\", \"DTD\", \"EuroSAT\", \"GTSRB\", \"MNIST\", \"RESISC45\", \"SUN397\", \"SVHN\"], \"same_datasets\": true}"}
 {"uuid": "8ad76d2f-9b95-58ed-b20f-7c15fc30c2fc", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 11, "steps": 8, "answer": "[\"DistFuse\", [\"FIRE 2020\", \"MASSIVE\", \"Intent Classification\", \"Sentiment Analysis\", \"Topic Classification\"]]"}
 {"uuid": "a803c5e9-ad61-5580-8819-66875022e19b", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"DPO\", \"Parrot-Chat w/o CaPO\"]"}
 {"uuid": "e6a69aa0-9915-5c51-a2e8-ba90140fe58e", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "ConvGQR: Generative Query Reformulation for Conversational Search"}
 {"uuid": "6c290495-01d3-5b69-adda-7d26b92f0da1", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 10, "steps": 7, "answer": "University of Haifa"}
-{"uuid": "26030580-cffa-5664-bd4d-4f9eab957b98", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "[\"Reddit TIFU\"]"}
+{"uuid": "26030580-cffa-5664-bd4d-4f9eab957b98", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "['Reddit TIFU', 'NYT']"}
 {"uuid": "192f5d76-b256-57c4-a3e7-1df0fffe30b4", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Submodular Reinforcement Learning"}
-{"uuid": "94ef0706-a58e-556e-b4c4-0dfe3f47ff63", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Recall, Expand, and Multi-Candidate Cross-Encode: Fast and Accurate Ultra-Fine Entity Typing"}
+{"uuid": "94ef0706-a58e-556e-b4c4-0dfe3f47ff63", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "EEL: Efficiently Encoding Lattices for Reranking"}
 {"uuid": "5b2eae07-e5d0-54e5-8a3a-ee7ebf3f62ce", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "SyncDreamer: Generating Multiview-consistent Images from a Single-view Image"}
 {"uuid": "2bd19f2e-3eef-535b-8ce2-fcbdffe80c34", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Consistency Training with Learnable Data Augmentation for Graph Anomaly Detection with Limited Supervision"}
-{"uuid": "04f34534-aa58-5d9a-8e0a-d57200c092a7", "type": "multiple", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "https://github.com/explanare/char-iit"}
+{"uuid": "04f34534-aa58-5d9a-8e0a-d57200c092a7", "type": "multiple", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "https://github.com/frankaging/Interchange-Intervention-Training"}
 {"uuid": "e03ad6fe-d951-5f49-b4b8-6415e0c8203e", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Revisiting non-English Text Simplification: A Unified Multilingual Benchmark"}
 {"uuid": "ab9cd1cf-213f-5551-b4fb-104a3ba51266", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Did You Read the Instructions? Rethinking the Effectiveness of Task Definitions in Instruction Learning"}
 {"uuid": "d68e9387-5bbd-5a7d-9091-bc67f849d296", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 8, "steps": 7, "answer": "NormBank: A Knowledge Bank of Situational Social Norms"}
 {"uuid": "10ba9268-333c-555c-a52f-2b3f9473f5c8", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Adversarial Imitation Learning via Boosting"}
-{"uuid": "2fc10cbc-1818-5cfd-962d-4c15b87f9865", "type": "multiple", "score": 0.0, "supported": false, "tool_calls": 10, "steps": 8, "answer": "STAR (Wu et al., 2021)"}
+{"uuid": "2fc10cbc-1818-5cfd-962d-4c15b87f9865", "type": "multiple", "score": 1.0, "supported": false, "tool_calls": 10, "steps": 8, "answer": "[\"https://github.com/doc-doc/NExT-QA.git\", \"http://star.csail.mit.edu\"]"}
 {"uuid": "7f6dafa1-72c9-5c9b-a4bc-dbddaf15f4de", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Frozen Transformers in Language Models Are Effective Visual Encoder Layers"}
 {"uuid": "a64654b4-b4c5-5167-b58b-529530c1be68", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "StoryTrans: Non-Parallel Story Author-Style Transfer with Discourse Representations and Content Enhancing"}
 {"uuid": "54230565-ee38-52aa-a4d3-ce3b49ab196b", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Score Regularized Policy Optimization through Diffusion Behavior"}
@@ -220,7 +220,7 @@
 {"uuid": "985616d9-fbc1-5329-824f-15b2d1d79de0", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "NormBank: A Knowledge Bank of Situational Social Norms"}
 {"uuid": "f1429616-9c0c-5f32-b39f-46a63a5f7d03", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "KITAB: Evaluating LLMs on Constraint Satisfaction for Information Retrieval"}
 {"uuid": "25c78c8f-a93c-547a-b06a-b46a60ecba87", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Annealing Self-Distillation Rectification Improves Adversarial Training"}
-{"uuid": "cb721bd4-b219-50b7-99f9-1f0a5f5da438", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "ML-LMCL: Mutual Learning and Large-Margin Contrastive Learning for Improving ASR Robustness in Spoken Language Understanding"}
+{"uuid": "cb721bd4-b219-50b7-99f9-1f0a5f5da438", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Towards Higher Pareto Frontier in Multilingual Machine Translation"}
 {"uuid": "fa04d3b0-411d-5e38-91df-adc87e113ba7", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Integrating Planning and Deep Reinforcement Learning via Automatic Induction of Task Substructures"}
 {"uuid": "1ea15b22-ad6d-584d-80f0-3efa819fc91d", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "Vision Meets Definitions: Unsupervised Visual Word Sense Disambiguation Incorporating Gloss Information"}
 {"uuid": "7a1887ea-4b59-53c5-a860-d6dbd87f0d83", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "LLMBar: A Meta-Evaluation Benchmark for Large Language Model Evaluators"}
@@ -276,7 +276,7 @@
 {"uuid": "f0291d22-9853-5727-b582-349739d89cbe", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "Bayesian Neural Controlled Differential Equations for Treatment Effect Estimation"}
 {"uuid": "f22e1e2f-bf4a-579e-a11f-f28e9226693a", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Summary-Oriented Vision Modeling for Multimodal Abstractive Summarization"}
 {"uuid": "a743e85d-4b2c-5671-a371-578b2f0af908", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "StoryARG: a corpus of narratives and personal experiences in argumentative texts"}
-{"uuid": "75cd4886-f858-506d-ad37-85cc7c605b3f", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "Multiview Identifiers Enhanced Generative Retrieval"}
+{"uuid": "75cd4886-f858-506d-ad37-85cc7c605b3f", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "TOME: A Two-stage Approach for Model-based Retrieval"}
 {"uuid": "f9866921-b6c0-55f2-874f-8bcb5d1e733b", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "A Systematic Study of Knowledge Distillation for Natural Language Generation with Pseudo-Target Training"}
 {"uuid": "38965ab2-4bc0-562a-98bf-805f7a9fc3ee", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "DIONYSUS: A Pre-trained Model for Low-Resource Dialogue Summarization"}
 {"uuid": "2351ad69-2ee2-5348-a305-1b7bc5a8fb3a", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 7, "answer": "Searching for High-Value Molecules Using Reinforcement Learning and Transformers"}
@@ -299,13 +299,13 @@
 {"uuid": "e26fafda-6b5f-5a6c-8fe6-57647a29c7e7", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "EMO: EARTH MOVER DISTANCE OPTIMIZATION FOR AUTO-REGRESSIVE LANGUAGE MODELING"}
 {"uuid": "98f8113e-ec12-53ee-877c-ed347c655fbd", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "GPT-4 Is Too Smart To Be Safe: Stealthy Chat with LLMs via Cipher"}
 {"uuid": "5181b3b8-7afc-5e59-b113-694fc2df7935", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Towards Offline Opponent Modeling with In-context Learning"}
-{"uuid": "efd9be34-b6b2-5abc-b686-0962c27c350c", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "Tokenization with Factorized Subword Encoding"}
+{"uuid": "efd9be34-b6b2-5abc-b686-0962c27c350c", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "Efficient Transformers with Dynamic Token Pooling"}
 {"uuid": "3fe5526c-b647-51b0-9abb-6edd43c20f79", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Safe RLHF: Safe Reinforcement Learning from Human Feedback"}
 {"uuid": "f1d19f7e-17b7-582f-b9dd-465860422e9e", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "GIO: Gradient Information Optimization for Training Dataset Selection"}
 {"uuid": "76aee9c9-711d-5c33-9edd-68f80d3dc1ca", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 5, "answer": "Chain-of-Skills: A Configurable Model for Open-Domain Question Answering"}
 {"uuid": "7d856467-aba1-5b39-8ebc-d533b61dc86b", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Rethinking Annotation: Can Language Learners Contribute?"}
 {"uuid": "a762550d-b54a-5e5f-8fcf-d3be3058cd28", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Robust Multi-bit Natural Language Watermarking through Invariant Features"}
-{"uuid": "c17c03e2-ea11-5472-be57-c7ead3b8605f", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Generative Data Augmentation for Aspect Sentiment Quad Prediction"}
+{"uuid": "c17c03e2-ea11-5472-be57-c7ead3b8605f", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Bidirectional Generative Framework for Cross-domain Aspect-based Sentiment Analysis"}
 {"uuid": "51690cda-38bb-51a8-8c7d-59e8a7f732eb", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "On the Blind Spots of Model-Based Evaluation Metrics for Text Generation"}
 {"uuid": "0f9dacbc-f690-5e1c-ab56-30e96ae31265", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "EControl: Fast Distributed Optimization with Compression and Error Control"}
 {"uuid": "b5307d05-348e-50df-8932-95ccf83020f0", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Learning to Initialize: Can Meta Learning Improve Cross-task Generalization in Prompt Tuning?"}
@@ -334,10 +334,10 @@
 {"uuid": "0d7b0180-0c7e-5eb6-a51f-6d7a473d33f2", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Guess & Sketch: Language Model Guided Transpilation"}
 {"uuid": "9b05a21b-7190-547c-ae1c-2a4b21a84826", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Decker: Double Check with Heterogeneous Knowledge for Commonsense Fact Verification"}
 {"uuid": "16a194ad-0f62-5048-ab0e-9afa26e75c66", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "REV: Information-Theoretic Evaluation of Free-Text Rationales"}
-{"uuid": "e4945000-28d9-5f63-b821-f3def54eb88c", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Billy-Batson at SemEval-2023 Task 5: An Information Condensation based System for Clickbait Spoiling"}
+{"uuid": "e4945000-28d9-5f63-b821-f3def54eb88c", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "SemEval-2023 Task 5: Clickbait Spoiling"}
 {"uuid": "e7a8cd80-c71d-5af1-bb2d-2852e904f665", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Role of Locality and Weight Sharing in Image-Based Tasks: A Sample Complexity Separation between CNNs, LCNs, and FCNs"}
 {"uuid": "146cb92e-45a7-5146-a88a-7492f9b12047", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "DSPy: Compiling Declarative Language Model Calls into State-of-the-Art Pipelines"}
-{"uuid": "1fa16ed9-14d2-5abe-901b-3d34ddceceee", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 5, "answer": "Likelihood Training of Cascaded Diffusion Models via Hierarchical Volume-preserving Maps"}
+{"uuid": "1fa16ed9-14d2-5abe-901b-3d34ddceceee", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 5, "answer": "Relay Diffusion: Unifying diffusion process across resolutions for image synthesis"}
 {"uuid": "259a085d-f5b9-5b80-aa31-a9720bad7047", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "When can transformers reason with abstract symbols?"}
 {"uuid": "db9b0fe4-a8e1-5344-8fab-77bbea36c1f1", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Pre-Training to Learn in Context"}
 {"uuid": "7231e809-3ffe-5fb5-84b6-633ba6c788f5", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Talk like a Graph: Encoding Graphs for Large Language Models"}
@@ -362,7 +362,7 @@
 {"uuid": "106570b0-0e1a-5055-9e0d-fcc6eb3a1a1b", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Hybrid Uncertainty Quantification for Selective Text Classification in Ambiguous Tasks"}
 {"uuid": "3efd0502-7123-5b57-8b54-8c42097d8be7", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Accelerating Data Generation for Neural Operators via Krylov Subspace Recycling"}
 {"uuid": "94bf4901-caa8-50d8-9626-f34f0226b4e9", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Robust Multi-bit Natural Language Watermarking through Invariant Features"}
-{"uuid": "71fd543c-b0f5-5631-b97d-0c9f7a996a86", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Rainbow Teaming: Open-Ended Generation of Diverse Adversarial Prompts"}
+{"uuid": "71fd543c-b0f5-5631-b97d-0c9f7a996a86", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "An LLM can Fool Itself: A Prompt-Based Adversarial Attack"}
 {"uuid": "bd90400d-f8bf-5257-a64b-906a477992a8", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Dual RL: Unification and New Methods for Reinforcement and Imitation Learning"}
 {"uuid": "61e20be1-7b19-580f-a86e-2132be450bc3", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Mixture-of-Experts Meets Instruction Tuning: A Winning Combination for Large Language Models"}
 {"uuid": "23ca6f0a-69de-55f5-9489-c0d7ddd50b18", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "ETHICIST: Targeted Training Data Extraction Through Loss Smoothed Soft Prompting and Calibrated Confidence Estimation"}
@@ -378,7 +378,7 @@
 {"uuid": "bb5aedbf-7683-56e7-a348-0ee986fe0fd2", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Cold-Start Data Selection for Better Few-shot Language Model Fine-tuning: A Prompt-based Uncertainty Propagation Approach"}
 {"uuid": "723220c7-5ffd-52a2-bce5-56153427135c", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Harnessing Explanations: LLM-to-LM Interpreter for Enhanced Text-Attributed Graph Representation Learning"}
 {"uuid": "37877f34-e27f-5de2-a0ee-ffa5a543a374", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Large-Scale Correlation Analysis of Automated Metrics for Topic Models"}
-{"uuid": "5752ba6d-a2f0-5672-90c8-919979dd4edf", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 8, "answer": "Learning Polynomial Problems with $SL(2, \\\\(\\mathbb{R}\\\\)$-Equivariance"}
+{"uuid": "5752ba6d-a2f0-5672-90c8-919979dd4edf", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 8, "answer": "Lie Group Decompositions for Equivariant Neural Networks"}
 {"uuid": "dc634e00-e936-527b-b3e1-93565fa0178b", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Composition-contrastive Learning for Sentence Embeddings"}
 {"uuid": "cc8b6743-e4fd-5365-b027-f6a70a30187e", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Retro-fallback: retrosynthetic planning in an uncertain world"}
 {"uuid": "6dc50c47-0782-5277-b10a-e5e427a10223", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization"}
@@ -451,7 +451,7 @@
 {"uuid": "8a08dc1f-6e2c-5e4b-9da4-34f5fb3ee073", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "ADDP: Learning General Representations for Image Recognition and Generation with Alternating Denoising Diffusion Process"}
 {"uuid": "e91cd875-a6a7-540d-80be-279f30dd2e4a", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "Understanding In-Context Learning in Transformers and LLMs by Learning to Learn Discrete Functions"}
 {"uuid": "4c29808a-cdfa-5e4b-90ee-318b30636e7c", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "QUEST: A Retrieval Dataset of Entity-Seeking Queries with Implicit Set Operations"}
-{"uuid": "f06b7b4b-58fd-5450-9c97-00542144b8b2", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Distilling Efficient Language-Specific Models for Cross-Lingual Transfer"}
+{"uuid": "f06b7b4b-58fd-5450-9c97-00542144b8b2", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Glot500: Scaling Multilingual Corpora and Language Models to 500 Languages"}
 {"uuid": "cff35edd-a526-59ea-a003-787ebabcd2d7", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 3, "answer": "Element-aware Summarization with Large Language Models: Expert-aligned Evaluation and Chain-of-Thought Method"}
 {"uuid": "11dbd6a6-2eb2-59a2-9ef9-4bdc723ba2c0", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "DNA-GPT: Divergent N-Gram Analysis for Training-Free Detection of GPT-Generated Text"}
 {"uuid": "5960606a-4a02-5726-8048-bc2c52ad726b", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "In-sample Curriculum Learning by Sequence Completion for Natural Language Generation"}
@@ -463,7 +463,7 @@
 {"uuid": "b7327d6a-9ab2-5fd7-966d-4250ce72ae00", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "CAT: A Contextualized Conceptualization and Instantiation Framework for Commonsense Reasoning"}
 {"uuid": "7ca5b284-3586-51a2-b05f-e6adacb7e072", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Conformal Risk Control"}
 {"uuid": "e853552b-4597-5a04-9b7c-7f61fbe5b799", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Neuro-Inspired Information-Theoretic Hierarchical Perception for Multimodal Learning"}
-{"uuid": "7e8b3e8b-6834-5662-bb05-c05c9b0d38d6", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "PV2TEA: Patching Visual Modality to Textual-Established Information Extraction"}
+{"uuid": "7e8b3e8b-6834-5662-bb05-c05c9b0d38d6", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "AtTGen: Attribute Tree Generation for Real-World Attribute Joint Extraction"}
 {"uuid": "d39792c8-ee30-5a3e-b119-6340d47292b1", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "A Lie Group Approach to Riemannian Batch Normalization"}
 {"uuid": "93272751-e57b-55e7-a89a-ef2387c4d2be", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 3, "steps": 2, "answer": "I Cast Detect Thoughts: Learning to Converse and Guide with Intents and Theory-of-Mind in Dungeons and Dragons"}
 {"uuid": "f1f24bb5-7f16-5048-86c0-3723a919a07e", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "Generative Learning for Financial Time Series with Irregular and Scale-Invariant Patterns"}
@@ -473,7 +473,7 @@
 {"uuid": "a4ce44e5-a7d3-5043-981c-99695dd766e5", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "A New Direction in Stance Detection: Target-Stance Extraction in the Wild"}
 {"uuid": "655b8b31-8ecd-5b34-9bc4-e9816b314c27", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Evaluating Reading Comprehension Exercises Generated by LLMs: A Showcase of ChatGPT in Education Applications"}
 {"uuid": "e24ac1d8-6d4d-5a01-b811-4d207cad6cac", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "Medical Event Data Standard (MEDS): Facilitating Machine Learning for Health"}
-{"uuid": "7743611d-f271-53e7-ac1e-4d5a5c4de91a", "type": "retrieval", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "On Error Propagation of Diffusion Models"}
+{"uuid": "7743611d-f271-53e7-ac1e-4d5a5c4de91a", "type": "retrieval", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "DMBP: Diffusion model-based predictor for robust offline reinforcement learning against state observation perturbations"}
 {"uuid": "37e98c25-68ba-54c4-9068-596ed64b546d", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "AlignScore: Evaluating Factual Consistency with A Unified Alignment Function"}
 {"uuid": "95a672e8-3cda-5a6b-87a9-e95d0d518338", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "11.8"}
 {"uuid": "9ceda169-3d70-5354-8ce1-70d7d09debd1", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "12"}
@@ -483,74 +483,74 @@
 {"uuid": "ace8225f-ccd4-5401-a1ca-da1e00bab7a8", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "18"}
 {"uuid": "64af3261-c658-5908-9970-e42dae242237", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 8, "steps": 7, "answer": "37"}
 {"uuid": "b3826ac7-3685-50c5-af82-1c5c9c5e4ba5", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "[1.0, 43.1, 44.1]"}
-{"uuid": "8f94a406-ef97-584a-a578-17a8b0380287", "type": "retrieval", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Horizon-Free Reinforcement Learning in Adversarial Linear Mixture MDPs"}
+{"uuid": "8f94a406-ef97-584a-a578-17a8b0380287", "type": "retrieval", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "Towards Optimal Regret in Adversarial Linear MDPs with Bandit Feedback"}
 {"uuid": "8a3024f4-668e-5422-afbb-1000295ae11e", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "8 out of 10 models"}
-{"uuid": "70403087-25d0-581e-b2ec-7fc20c1efc12", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 5, "answer": "2.10"}
+{"uuid": "70403087-25d0-581e-b2ec-7fc20c1efc12", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 5, "answer": "2.28"}
 {"uuid": "50596b7e-10e2-5027-9d65-5408a69c5c48", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "1.1"}
 {"uuid": "da8849a2-6880-5061-8b5e-ce162376c043", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "hmnaiks@gmail.com"}
 {"uuid": "2122c495-bf24-5030-ab80-49644d33bc9d", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://github.com/aigc-apps/PertEval"}
 {"uuid": "3076e893-19aa-5491-8e94-4b52ac5c3096", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 5, "answer": "[60, ['MRPC', 'COPA', 'WinoGrande', 'SQuAD', 'HotpotQA']]"}
 {"uuid": "d53cc386-bbaa-51a3-b3ab-315ce4b05fb5", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 6, "steps": 4, "answer": "OpenML"}
 {"uuid": "62dbd4bc-7e04-5d57-8952-f028224dfd82", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "5"}
-{"uuid": "7b8419f8-dd8d-58ae-a6b5-dc0751797910", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "YESBUT"}
+{"uuid": "7b8419f8-dd8d-58ae-a6b5-dc0751797910", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "YesBut"}
 {"uuid": "30d0eed5-ce79-5caa-9aea-1be15551193f", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "0.2"}
 {"uuid": "baf7e175-22b4-57ed-b29e-76a65f250f7f", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 7, "answer": "Mila, Université de Montréal"}
 {"uuid": "6bcfdec0-206c-5e1a-8279-94a855673e3b", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "China"}
 {"uuid": "c1380b1a-a444-57b5-bff9-1f983381bb01", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Attribute Selector"}
 {"uuid": "9ff9a8a5-f7a8-55cb-8640-2aa59b030d9e", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "No"}
 {"uuid": "9d1f4f14-3fc0-5649-a566-373eb9690d42", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"Cora\", \"PubMed\", \"Citeseer\", \"Texas\", \"Wisconsin\", \"Chameleon\", \"Squirrel\", \"Roman-empire\", \"Amazon-ratings\"]"}
-{"uuid": "3d77ba99-9b4b-581c-9b45-443d64b37ed9", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "Jun-Yan He"}
+{"uuid": "3d77ba99-9b4b-581c-9b45-443d64b37ed9", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "Zhi-Qi Cheng"}
 {"uuid": "5d21381e-e16b-5771-866d-0dd99f014aa0", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "2"}
-{"uuid": "0e989547-e157-5bb4-b961-314772eac86c", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "University of Maryland"}
+{"uuid": "0e989547-e157-5bb4-b961-314772eac86c", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "University of Maryland, College Park"}
 {"uuid": "6a035d82-c4fe-5b8f-b216-a9ecff97f77a", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 3, "answer": "5"}
-{"uuid": "40aa6ad8-bae3-583f-afff-ed15c0224fc8", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "https://openreview.net/pdf/4db55857d23f0b9e879bd411410654e42341a38f.pdf"}
-{"uuid": "1741c5e3-8551-5ec1-b7d1-2fefb81ef527", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "73.2"}
+{"uuid": "40aa6ad8-bae3-583f-afff-ed15c0224fc8", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "https://github.com/phy811/Optimal-LDP-Sampling"}
+{"uuid": "1741c5e3-8551-5ec1-b7d1-2fefb81ef527", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "61.6"}
 {"uuid": "3d37bcb5-ade4-5109-ac37-87fab0d4ace9", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "https://github.com/kingoflolz/mesh-transformer-jax"}
 {"uuid": "f0f5eaf9-df43-58fb-8a87-3deca1ba6463", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://github.com/hennequin-lab/SOFO"}
 {"uuid": "f8216c4f-3b92-54ed-bfc8-77d613736eda", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 8, "steps": 7, "answer": "Mila, McGill University"}
 {"uuid": "7b92e525-dc4a-514f-be25-448e5973b488", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "No"}
 {"uuid": "d94c7957-d423-521b-aa68-693d72ac8052", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "23.6"}
-{"uuid": "25802786-3944-5e7e-8f5e-3b57c592436a", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "[49.9, 0.4]"}
+{"uuid": "25802786-3944-5e7e-8f5e-3b57c592436a", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 6, "steps": 5, "answer": "(49.9, 15.1)"}
 {"uuid": "fc15db88-ee0e-506e-9762-6a447219b34d", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Yutong Lu"}
-{"uuid": "2e4c876d-4a7f-5fb4-ad13-9334a6eaf533", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "12.6"}
-{"uuid": "a16255a2-cf19-5d82-8acc-244fe50b6581", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "[\"Adam\", [\"2-Adam\", \"k-Adam\"]]"}
+{"uuid": "2e4c876d-4a7f-5fb4-ad13-9334a6eaf533", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "23.6"}
+{"uuid": "a16255a2-cf19-5d82-8acc-244fe50b6581", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "['Adam', ['Adam', 'SGD']]"}
 {"uuid": "4fc8d452-9f0b-5d60-b379-e85e4b417ee2", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 3, "steps": 2, "answer": "7.7"}
-{"uuid": "532503fe-48be-57f3-9994-ff83eda8cc36", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "63.55 - 59.26 = 4.29"}
+{"uuid": "532503fe-48be-57f3-9994-ff83eda8cc36", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "4.08"}
 {"uuid": "fc3738ff-6e9e-56c3-8c4a-746a44364699", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "2.0"}
 {"uuid": "cd981e15-df19-5c78-8ed1-13b16d0ff91f", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 10, "steps": 8, "answer": "https://huggingface.co/datasets/Simontwice/premise_selection_in_isabelle"}
 {"uuid": "fef9b33e-2b5c-56a2-bc98-ed77f0ed37f0", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "6.75"}
 {"uuid": "86148388-e8c0-524c-bdbf-b2d156a88151", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "9"}
 {"uuid": "5e1bd23b-46c9-5209-9b58-b633ff39e392", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "{\"confidence_gain\": 81.0, \"insertion_score_gain\": 18.4}"}
-{"uuid": "966deaf9-83fe-5f5b-8b30-06c8e350375a", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "T5-largelm-adapt"}
+{"uuid": "966deaf9-83fe-5f5b-8b30-06c8e350375a", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[\"Otter\", \"Kosmos-2\"]"}
 {"uuid": "a3aaf5a0-c018-5c1e-9c35-ef4245b4acb4", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://scicode-bench.github.io/"}
 {"uuid": "2e337fa6-897f-579b-9b1d-3d87279e705a", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "Integrative Distributive"}
-{"uuid": "86d7d0cb-e4e8-5172-8b8f-af7b783f5236", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[0.0000, 0.0000]"}
+{"uuid": "86d7d0cb-e4e8-5172-8b8f-af7b783f5236", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "[0.0496, 0.2317]"}
 {"uuid": "03ca86ed-328d-5495-8410-2d3754f51ad6", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://huggingface.co/lvwerra/distilbert-imdb"}
-{"uuid": "2d9d3a83-0d60-527a-924d-b8245c882db5", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "10"}
-{"uuid": "d8ab5195-6509-552f-beaf-0b51e65d9f76", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "Yunhua Zhou"}
+{"uuid": "2d9d3a83-0d60-527a-924d-b8245c882db5", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 4, "steps": 3, "answer": "6"}
+{"uuid": "d8ab5195-6509-552f-beaf-0b51e65d9f76", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 5, "steps": 4, "answer": "Xipeng Qiu"}
 {"uuid": "674871a6-8283-5b95-8b97-6882363f0a61", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "3"}
-{"uuid": "fec66973-fa80-57aa-a883-e54da1b140b3", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "rachel.longjohn@berkeley.edu"}
-{"uuid": "c34f09ae-cbe7-5bb3-afc0-6d97c16f8b9a", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "31.0"}
+{"uuid": "fec66973-fa80-57aa-a883-e54da1b140b3", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "rlongjoh@uci.edu"}
+{"uuid": "c34f09ae-cbe7-5bb3-afc0-6d97c16f8b9a", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "34.2"}
 {"uuid": "8ff213fb-137b-5c5b-9b05-86c797c01403", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 4, "answer": "[\"Mistral-7B\", \"ARC-Challenge\", \"expansion\"]"}
 {"uuid": "8f64d96a-1439-57ec-a78e-53b96361cd4e", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Zahra Fatemi"}
 {"uuid": "c06ce855-9266-5151-8ae1-2b227afb5a92", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 8, "steps": 4, "answer": "Tsinghua University"}
 {"uuid": "a29af26f-73cc-5522-a388-638ecd3c09d3", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 7, "steps": 6, "answer": "[\"Very rare\", \"Rare\", \"Medium\", \"Frequent\", \"Very frequent\"]"}
 {"uuid": "20795612-be12-57ec-ab55-b15fca7b1358", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "4"}
 {"uuid": "f07343cd-1974-57a8-bfc9-3bfffe2f5fa7", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 8, "steps": 8, "answer": "[2.51, 3.25]"}
-{"uuid": "d5117812-39cd-5661-b208-2c249cba0320", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 10, "steps": 8, "answer": "I2D2 achieves 72.5% precision in identifying true commonsense statements, while GPT-3 achieves 65.5% precision."}
+{"uuid": "d5117812-39cd-5661-b208-2c249cba0320", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 10, "steps": 8, "answer": "{'I2D2_precision': 0.92, 'GPT3_precision': 0.82}"}
 {"uuid": "8857443d-9d39-562c-a956-aafe363ebc15", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "University of Massachusetts Lowell"}
-{"uuid": "e2c49966-ea04-5043-8b09-494b33ad7e13", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "bradford.levy@chicagobooth.edu"}
+{"uuid": "e2c49966-ea04-5043-8b09-494b33ad7e13", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 7, "steps": 6, "answer": "bradford.levy@chicagobooth.eduz"}
 {"uuid": "e2e9d734-5433-56b6-9aeb-d4ec4c99ae65", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "4"}
-{"uuid": "a6a526c0-a063-52d7-8afd-a83a4baafcc8", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://github.com/wang-research-lab/agentinstruct"}
+{"uuid": "a6a526c0-a063-52d7-8afd-a83a4baafcc8", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "https://github.com/vanderschaarlab/Prompt-OIRL"}
 {"uuid": "ecea33d3-1013-5514-bfd6-a1c34401a85f", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "3"}
 {"uuid": "4cb82403-dc05-5b19-a04c-7591b4329f1a", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "MSE"}
-{"uuid": "ba8dc980-d280-54dc-a7c8-7ff6261d161c", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "90"}
+{"uuid": "ba8dc980-d280-54dc-a7c8-7ff6261d161c", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "92"}
 {"uuid": "10e16a45-bcf5-5bc4-93f7-b1a0d851b14b", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "University of Science and Technology of China"}
 {"uuid": "9db91baa-9382-5fe8-9ea0-7c504f98bd97", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "49.9"}
 {"uuid": "5043c2c9-d82d-5612-89a1-ba3560626005", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "Yes"}
-{"uuid": "bbf242ad-cc6f-5771-bd20-e7b25531590b", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "University of Cambridge"}
+{"uuid": "bbf242ad-cc6f-5771-bd20-e7b25531590b", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "Gatsby Unit, UCL"}
 {"uuid": "9642c1b7-0cca-5bd4-8fd8-6784c5433b9c", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 8, "steps": 7, "answer": "3"}
-{"uuid": "3245ec6e-0cce-5157-9258-8447a4b41348", "type": "comprehensive", "score": 0.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "0.5"}
+{"uuid": "3245ec6e-0cce-5157-9258-8447a4b41348", "type": "comprehensive", "score": 1.0, "supported": false, "tool_calls": 9, "steps": 8, "answer": "0.1"}
 {"uuid": "97d91a12-270b-5030-9c04-af9ddf90a0cc", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 5, "steps": 4, "answer": "80.0"}
 {"uuid": "8ba79cd4-f36c-5812-a05d-fef0816ca504", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[\"2.9%\", \"1.9%\"]"}
 {"uuid": "55ca34ac-d006-5563-bac8-ee915cfcd8da", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "4%"}
@@ -560,4 +560,4 @@
 {"uuid": "0fe413e3-5931-522a-aade-0d0436b9f160", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 9, "steps": 8, "answer": "18"}
 {"uuid": "9c1a0663-93b8-5ce8-9863-a837c86565c3", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 4, "steps": 3, "answer": "[343, 247527]"}
 {"uuid": "211fc5cb-a1a6-5e48-b48b-67790d8c4eab", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 10, "steps": 8, "answer": "10"}
-{"uuid": "7f7c3dd4-9ea4-5bed-84f1-06ecf15e7775", "type": "comprehensive", "score": 0.0, "supported": true, "tool_calls": 8, "steps": 7, "answer": "[\"POPGym\", {\"Diagnostic\": 4, \"Control\": 3, \"Noisy\": 3, \"Game\": 3, \"Navigation\": 2}]"}
+{"uuid": "7f7c3dd4-9ea4-5bed-84f1-06ecf15e7775", "type": "comprehensive", "score": 1.0, "supported": true, "tool_calls": 8, "steps": 7, "answer": "['POPGym', {'diagnostic': 5, 'control': 4, 'noisy': 5, 'game': 5, 'navigation': 2}]"}

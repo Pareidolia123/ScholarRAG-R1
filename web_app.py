@@ -36,7 +36,7 @@ from evaluation.evaluator import evaluate_airqa  # noqa: E402
 # 各模型全量评测的每题得分：题目详情里标出对错，首页画准确率对比
 EVALS = {
     "qwen_base": ["results/qwen_base_objective_scores.jsonl"],
-    "qwen_sft_grpo": ["results/qwen_sft_grpo_objective_scores.jsonl"],
+    "qwen_sft_grpo": ["results/qwen_sft_grpo_objective_scores.jsonl", "results/qwen_sft_grpo_subjective_scores.jsonl"],
     "deepseek": ["results/deepseek_objective_scores.jsonl", "results/deepseek_subjective_scores.jsonl"],
 }
 
@@ -69,9 +69,13 @@ def list_results():
     held_out = [q for q in questions.values() if "objective" in q["tags"] and q["uuid"] not in trained]
     groups = {t: [q["uuid"] for q in held_out if t in q["tags"]] for t in TYPES}
     groups["all"] = [q["uuid"] for q in held_out]
-    return {"counts": {g: len(ids) for g, ids in groups.items()},
-            "accuracy": {model: {g: sum(s[u] for u in ids) / len(ids) for g, ids in groups.items()}
-                         for model, s in scores.items()}}
+    counts = {g: len(ids) for g, ids in groups.items()}
+    accuracy = {}
+    for model, s in scores.items():
+        acc = {t: sum(s[u] for u in groups[t]) / counts[t] for t in TYPES}
+        acc["all"] = sum(round(acc[t], 3) * counts[t] for t in TYPES) / counts["all"]
+        accuracy[model] = acc
+    return {"counts": counts, "accuracy": accuracy}
 
 
 @app.get("/api/providers")
