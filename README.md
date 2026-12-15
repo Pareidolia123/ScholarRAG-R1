@@ -77,7 +77,18 @@ python -m http.server 8000 -d web   # then open http://localhost:8000
 CUDA_VISIBLE_DEVICES=0 python -m scholarrag.web.app --port 8501   # index loading takes ~2.5 min; open http://localhost:8501
 ```
 
-![Home page: question list, tool documentation, and before/after training comparison](assets/web_home.png)
+**Screenshot tour** (recorded replay, no backend required):
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/web_home.png" alt="Home page: question list, tool documentation, and before/after training comparison"></td>
+    <td width="50%"><img src="assets/web_question.png" alt="Question detail: answer format, anchor paper, retrieval scope, and training scores"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/web_answer.png" alt="Final answer: cited evidence, citation verification, and official AirQA score"></td>
+    <td width="50%"><img src="assets/web_evidence.png" alt="Evidence store with an expanded supporting passage"></td>
+  </tr>
+</table>
 
 ## Reproduction
 
