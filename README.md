@@ -1,6 +1,6 @@
 # ScholarRAG-R1：面向 AI 论文问答的引用约束检索智能体
 
-由混合检索 + 多步检索（ChainOfRAG）+ 带校验的引用组成，并通过 SFT + GRPO 训练 Qwen2.5-7B。数据集为 [AirQA](https://github.com/OpenDFM/AirQA)（ICLR 2026）。方案与进度见 [docs/PLAN.md](docs/PLAN.md)。
+由混合检索 + 多步检索（ChainOfRAG）+ 带校验的引用组成，并通过 SFT + GRPO 训练 Qwen2.5-7B。数据集为 [AirQA](https://github.com/OpenDFM/AirQA)（ICLR 2026）。
 
 ## 文件
 
@@ -55,7 +55,7 @@ LLM_PROVIDER=glm python analyze_errors.py results/agent/stage3_full563.jsonl    
 python pdf_text.py   # 可选：预下载 733 道题涉及的 890 篇论文的 PDF（否则第一次用到时下载）
 ```
 
-563 道客观题：基线 0.750 → 元数据 + 读章节 0.792 → 检索改进 0.829；170 道主观题 0.806 → 0.824。详见 `docs/PLAN.md` 阶段 3。
+563 道客观题：基线 0.750 → 元数据 + 读章节 0.792 → 检索改进 0.829；170 道主观题 0.806 → 0.824。
 
 ## 阶段 4：SFT + GRPO 训练 Qwen2.5-7B
 
@@ -76,8 +76,6 @@ bash train_grpo.sh <合并后的模型> grpo.jsonl <GRPO 输出目录>
 | --- | --- | --- | --- | --- | --- |
 | Qwen2.5-7B 原始 | 0.594 | 0.128 | 0.778 | 0.506 | 0.535 |
 | Qwen2.5-7B SFT + GRPO | 0.646 | 0.170 | 0.854 | 0.624 | **0.606** |
-
-各版本的设置和结果见 `docs/PLAN.md` 阶段 4。
 
 ## 网页演示
 
