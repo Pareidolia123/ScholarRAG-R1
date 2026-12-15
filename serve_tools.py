@@ -1,5 +1,5 @@
 """
-GRPO 采样用的工具服务：训练进程（llm-eda 环境）通过 HTTP 调用检索工具和判分，索引只在这里加载一份。在仓库根目录下运行：
+GRPO 采样用的工具服务：训练进程通过 HTTP 调用检索工具和判分，索引只在这里加载一份。在仓库根目录下运行：
 
     CUDA_VISIBLE_DEVICES=5 python serve_tools.py   # 端口 8100
 
@@ -20,7 +20,7 @@ from judge import evaluate_airqa
 from tools import EvidenceStore
 
 MAX_SESSIONS = 5000  # 只保留最近的轨迹，避免长时间训练时内存一直涨
-# 和训练共用一张卡：重排遇到长文本时显存峰值高，PyTorch 缓存不归还，GRPO v2 跑了 2 小时涨到 31GB 把训练挤到 OOM
+# 和训练共用一张卡：重排遇到长文本时显存峰值高，PyTorch 缓存不归还，不设上限会越涨越多，把训练挤到 OOM
 torch.cuda.set_per_process_memory_fraction(0.25)
 
 questions = {q["uuid"]: q for q in load_questions(AIRQA_DIR)}

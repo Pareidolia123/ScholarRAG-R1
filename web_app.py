@@ -1,13 +1,16 @@
 """
 网页演示：选一道 AirQA 题目、填写模型接口，实时展示 agent 每一步的检索、判断和作答过程。在仓库根目录下运行：
 
-    CUDA_VISIBLE_DEVICES=4 python web_app.py --port 8501
+    CUDA_VISIBLE_DEVICES=0 python web_app.py --port 8501
 
 启动时加载检索索引（约 2.5 分钟），之后在浏览器打开 http://localhost:8501（VS Code 远程连接会自动转发端口）。
 页面在 web/ 目录；接口：
-    GET  /api/questions  733 道 text / metadata 题目，附标准答案和上次全量评测的得分
+    GET  /api/questions  733 道 text / metadata 题目，附标准答案和各模型全量评测的得分
+    GET  /api/results    各模型在没参与训练的客观题上的准确率
     GET  /api/providers  预设的模型，以及服务器是否已配置对应的 key
     POST /api/run        运行一道题，按行返回 agent.steps 产出的事件（NDJSON）
+
+没有后端时（python -m http.server -d web），页面回放 web/demo.json 里录好的运行过程，由 record_demo.py 生成。
 """
 import argparse
 import json
@@ -30,11 +33,18 @@ from tools import paper_docs
 sys.path.insert(0, "data/AirQA")  # 官方评测代码 data/AirQA/evaluation
 from evaluation.evaluator import evaluate_airqa  # noqa: E402
 
-# 上次全量评测（新工具）的每题得分，在题目列表里标出对错
-LAST_RESULTS = ["results/agent/stage3_full563_v3b_scores.jsonl", "results/agent/stage3_subjective170_v3_scores.jsonl"]
+# 各模型全量评测的每题得分：题目详情里标出对错，首页画准确率对比
+EVALS = {
+    "qwen_base": ["results/qwen_base_objective_scores.jsonl"],
+    "qwen_sft_grpo": ["results/qwen_sft_grpo_objective_scores.jsonl"],
+    "deepseek": ["results/deepseek_objective_scores.jsonl", "results/deepseek_subjective_scores.jsonl"],
+}
 
 questions = {q["uuid"]: q for q in load_questions(AIRQA_DIR) if not set(q["tags"]) & {"table", "image", "formula"}}
-last_scores = {r["uuid"]: r["score"] for path in LAST_RESULTS for r in map(json.loads, open(path))}
+scores = {model: {r["uuid"]: r["score"] for path in paths for r in map(json.loads, open(path))}
+          for model, paths in EVALS.items()}
+with open("results/retrieval_split.json") as f:
+    trained = set(json.load(f)["train"])  # 参与训练的一半 retrieval 题，不计入准确率对比
 app = FastAPI()
 
 
@@ -45,13 +55,23 @@ def brief(q):
         "metadata": "metadata" in q["tags"], "conference": q["conference"], "evaluator": q["evaluator"],
         "anchors": [{"paper_id": p, "title": paper_docs[p].metadata["title"], "conference": paper_docs[p].metadata["conference"]}
                     for p in q["anchor_pdf"]],
-        "last_score": last_scores.get(q["uuid"]),
+        "scores": {model: s[q["uuid"]] for model, s in scores.items() if q["uuid"] in s}, "trained": q["uuid"] in trained,
     }
 
 
 @app.get("/api/questions")
 def list_questions():
     return [brief(q) for q in questions.values()]
+
+
+@app.get("/api/results")
+def list_results():
+    held_out = [q for q in questions.values() if "objective" in q["tags"] and q["uuid"] not in trained]
+    groups = {t: [q["uuid"] for q in held_out if t in q["tags"]] for t in TYPES}
+    groups["all"] = [q["uuid"] for q in held_out]
+    return {"counts": {g: len(ids) for g, ids in groups.items()},
+            "accuracy": {model: {g: sum(s[u] for u in ids) / len(ids) for g, ids in groups.items()}
+                         for model, s in scores.items()}}
 
 
 @app.get("/api/providers")

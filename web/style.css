@@ -74,9 +74,9 @@ body.custom .custom-only { display: flex; }
 .search { margin: 0 16px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; }
 .filters { padding: 10px 16px 6px; display: flex; flex-direction: column; gap: 6px; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.chip-label { font-size: 11px; color: var(--muted); width: 30px; }
+.chip-label { font-size: 11px; color: var(--muted); width: 34px; }
 .chips button {
-  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 1px 10px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 1px 8px; font-size: 12px; cursor: pointer;
 }
 .chips button:hover { border-color: #c7cbe0; }
 .chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -260,4 +260,39 @@ details.thinking .pre { white-space: pre-wrap; font-size: 13px; color: #4b5563; 
   .panel.questions { max-height: 50vh; }
   .panel.evidence { max-height: 60vh; }
   .center { overflow: visible; padding: 16px; }
+  .topbar { flex-wrap: wrap; }
+  .intro { padding: 18px; }
+  .chart { gap: 6px; }
+  .bar-slot b { font-size: 9px; }
 }
+
+/* 首页的准确率对比 */
+#results { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+#results h2 { font-size: 16px; }
+.m-qwen_base { background: #eb6834; }
+.m-qwen_sft_grpo { background: #4f46e5; }
+.m-deepseek { background: #0d9488; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; }
+.legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.chart { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding-top: 20px; }
+.bars { height: 150px; display: flex; justify-content: center; gap: 2px; border-bottom: 1px solid #cfd3df; }
+.bar-slot { flex: 0 1 24px; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+.bar-slot b { font-size: 11px; line-height: 16px; }
+.bar { width: 100%; border-radius: 4px 4px 0 0; flex: none; }
+.bar-slot:hover .bar { filter: brightness(1.12); }
+.bar-slot:hover::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 2;
+  background: var(--text); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+}
+/* 最右一组的提示框靠右对齐，不超出卡片 */
+.group:last-child .bar-slot:hover::after { left: auto; right: 0; transform: none; }
+.group-label { text-align: center; font-size: 12px; margin-top: 6px; }
+.table-view summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.table-view table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+.table-view th, .table-view td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.table-view th:first-child, .table-view td:first-child { text-align: left; }
+
+/* 回放模式：没有后端时播放 demo.json，不显示模型设置 */
+.replay-note { display: none; font-size: 13px; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 6px 14px; }
+body.replay .replay-note { display: block; }
+body.replay .settings { display: none; }

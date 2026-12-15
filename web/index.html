@@ -15,12 +15,15 @@
       <div class="brand-sub">AI 论文问答 · 多步检索过程演示</div>
     </div>
   </div>
+  <div class="replay-note">回放模式：6 道例题，播放 Qwen2.5-7B（SFT + GRPO）真实运行的录制</div>
   <div class="settings">
     <label class="field">
       <span>模型</span>
       <select id="provider">
         <option value="deepseek">DeepSeek · deepseek-chat</option>
         <option value="deepseek-think">DeepSeek · 思考模式（reasoner）</option>
+        <option value="qwen-lora">Qwen2.5-7B · SFT + GRPO（本地 vLLM）</option>
+        <option value="qwen">Qwen2.5-7B · 原始（本地 vLLM）</option>
         <option value="glm">GLM-5.3 · 低思考</option>
         <option value="glm-think">GLM-5.3 · 思考模式</option>
         <option value="custom">自定义（OpenAI 兼容接口）</option>
@@ -64,10 +67,11 @@
         <button data-value="subjective">主观题</button>
       </div>
       <div class="chips" data-filter="last">
-        <span class="chip-label">上次</span>
+        <span class="chip-label" title="SFT + GRPO 模型全量评测时的结果">训练后</span>
         <button data-value="" class="on">全部</button>
-        <button data-value="right">上次答对</button>
-        <button data-value="wrong">上次答错</button>
+        <button data-value="right">答对</button>
+        <button data-value="gain">由错变对</button>
+        <button data-value="wrong">答错</button>
       </div>
     </div>
     <div id="q-list" class="q-list"></div>
@@ -85,7 +89,8 @@
         <div class="tool-find_in_paper"><span class="tool-pill" data-icon="find_in_paper">关键词查找</span><span>在 PDF 原文（含脚注）和超链接里精确查找关键词，适合链接、邮箱、数字、专有名词</span></div>
         <div class="tool-answer"><span class="tool-pill" data-icon="answer">提交答案</span><span>给出答案和支撑它的证据编号</span></div>
       </div>
-      <p class="muted small">所有检索结果按 E1、E2… 编号存入右侧证据库。左侧"上次答对 / 答错"是新工具全量评测时的结果。</p>
+      <p class="muted small">所有检索结果按 E1、E2… 编号存入右侧证据库。</p>
+      <div id="results"></div>
     </div>
     <div id="q-detail" class="card q-detail hidden"></div>
     <div id="timeline" class="timeline"></div>

@@ -2,7 +2,7 @@
 论文问答 agent：模型通过函数调用自己决定每一步检索什么，最后调用 answer 作答，再单独做一次引用校验。
 
     每次检索都要写 sub_question（这一步要解决的子问题）和 missing（已经知道什么、还缺什么），
-    相当于把 ChainOfRAG 的拆解和充分性判断交给模型自己写在工具参数里，阶段 4 的学生模型学的也是这一步。
+    相当于把 ChainOfRAG 的拆解和充分性判断交给模型自己写在工具参数里，SFT + GRPO 训练的 Qwen2.5-7B 学的也是这一步。
 """
 import json
 import re

@@ -28,10 +28,11 @@ const TOOLS = {
   search_papers: "检索论文", search_fulltext: "全文找论文", search_chunks: "检索段落",
   read_section: "阅读章节", find_in_paper: "关键词查找", answer: "提交答案",
 };
+const MODELS = { qwen_base: "Qwen2.5-7B 原始", qwen_sft_grpo: "Qwen2.5-7B SFT + GRPO", deepseek: "DeepSeek" };
 const KINDS = { paper: "论文", chunk: "段落", section: "章节", match: "匹配句" };
 
 const state = {
-  questions: [], providers: {}, current: null, controller: null,
+  questions: [], providers: {}, runs: null, current: null,  // runs：回放模式下录好的运行过程，uuid -> {model, events} controller: null,
   filter: { type: "", kind: "", last: "", text: "" },
   seen: new Set(), titles: {}, outstanding: 0, pendingTimer: null,
 };
@@ -39,11 +40,19 @@ const state = {
 // ---------- 初始化与设置 ----------
 async function init() {
   document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin", ICON[el.dataset.icon]));
-  const [questions, providers] = await Promise.all([
-    fetch("api/questions").then(r => r.json()), fetch("api/providers").then(r => r.json())]);
+  const resp = await fetch("api/questions");
+  let questions, results;
+  if (resp.ok) {
+    questions = await resp.json();
+    results = await fetch("api/results").then(r => r.json());
+    state.providers = (await fetch("api/providers").then(r => r.json())).providers;
+    loadSettings();
+  } else {  // 没有后端（静态托管）：回放录好的例子
+    ({ questions, results, runs: state.runs } = await fetch("demo.json").then(r => r.json()));
+    document.body.classList.add("replay");
+  }
   state.questions = questions;
-  state.providers = providers.providers;
-  loadSettings();
+  renderResults(results);
   bindFilters();
   renderList();
   const uuid = location.hash.slice(1);
@@ -71,6 +80,26 @@ function updateKeyHint() {
   $("#api-key").placeholder = custom ? "必填" : state.providers[p].has_key ? "留空则用服务器已配置的 key" : "请填写 API key";
 }
 
+// ---------- 首页的准确率对比 ----------
+function renderResults({ counts, accuracy }) {
+  const groups = [...Object.keys(TYPES), "all"];
+  const label = g => g === "all" ? "合计" : TYPES[g].label;
+  const pct = x => (x * 100).toFixed(1);
+  $("#results").innerHTML = `
+    <h2>训练前后对比</h2>
+    <p class="muted small">没参与训练的 ${counts.all} 道客观题上的准确率（%），AirQA 官方判分，最多 8 步。DeepSeek 是训练轨迹的来源，作为参照。</p>
+    <div class="legend-row">${Object.entries(MODELS).map(([m, name]) => `<span><i class="m-${m}"></i>${name}</span>`).join("")}</div>
+    <div class="chart">${groups.map(g => `
+      <div class="group"><div class="bars">${Object.keys(MODELS).map(m => `
+        <div class="bar-slot" data-tip="${MODELS[m]} · ${label(g)}：${pct(accuracy[m][g])}%">
+          ${g === "all" ? `<b>${pct(accuracy[m][g])}</b>` : ""}<div class="bar m-${m}" style="height:${accuracy[m][g] * 100}%"></div></div>`).join("")}</div>
+        <div class="group-label">${label(g)}<span class="muted"> ${counts[g]} 道</span></div></div>`).join("")}</div>
+    <details class="table-view"><summary>查看数据表</summary><table>
+      <tr><th>模型</th>${groups.map(g => `<th>${label(g)}</th>`).join("")}</tr>
+      ${Object.keys(MODELS).map(m => `<tr><td>${MODELS[m]}</td>${groups.map(g => `<td>${pct(accuracy[m][g])}</td>`).join("")}</tr>`).join("")}
+    </table></details>`;
+}
+
 // ---------- 题目列表 ----------
 function bindFilters() {
   document.querySelectorAll(".chips").forEach(group => group.addEventListener("click", e => {
@@ -87,28 +116,34 @@ function bindFilters() {
   });
 }
 
+function matchScore(s, want) {
+  if (!("qwen_sft_grpo" in s)) return false;
+  const right = s.qwen_sft_grpo >= 1;
+  return want === "wrong" ? !right : right && (want === "right" || s.qwen_base < 1);
+}
+
 function filtered() {
   const f = state.filter, text = f.text.trim().toLowerCase();
   return state.questions.filter(q =>
     (!f.type || q.type === f.type) &&
     (!f.kind || (f.kind === "subjective") === q.subjective) &&
-    (!f.last || (f.last === "right" ? q.last_score === 1 : q.last_score !== null && q.last_score < 1)) &&
+    (!f.last || matchScore(q.scores, f.last)) &&
     (!text || q.question.toLowerCase().includes(text) || q.anchors.some(a => a.title.toLowerCase().includes(text))));
 }
 
 const typeBadge = t => `<span class="type type-${t}" title="${TYPES[t].desc}">${t} · ${TYPES[t].label}</span>`;
-const lastBadge = s => s === null ? "" : s >= 1
-  ? '<span class="last ok" title="新工具全量评测时答对">上次 ✓</span>'
-  : '<span class="last bad" title="新工具全量评测时答错">上次 ✗</span>';
+const scoreBadge = (name, s) => `<span class="last ${s >= 1 ? "ok" : "bad"}" title="全量评测时的结果">${name} ${s >= 1 ? "✓" : "✗"}</span>`;
+const scoreBadges = q => Object.keys(MODELS).filter(m => m in q.scores).map(m => scoreBadge(MODELS[m], q.scores[m])).join("")
+  + (q.trained ? '<span class="tag">这道题参与了训练</span>' : "");
 const tags = q => typeBadge(q.type) + `<span class="tag">${q.subjective ? "主观" : "客观"}</span>`
-  + (q.metadata ? '<span class="tag">元数据</span>' : "") + lastBadge(q.last_score);
+  + (q.metadata ? '<span class="tag">元数据</span>' : "");
 
 function renderList() {
   const list = filtered();
   $("#q-count").textContent = `${list.length} / ${state.questions.length} 道`;
   $("#q-list").innerHTML = list.map(q => `
     <div class="q-item ${state.current?.uuid === q.uuid ? "active" : ""}" data-uuid="${q.uuid}">
-      <div class="q-tags">${tags(q)}</div>
+      <div class="q-tags">${tags(q)}${"qwen_sft_grpo" in q.scores ? scoreBadge("训练后", q.scores.qwen_sft_grpo) : ""}</div>
       <div class="q-title">${esc(q.question)}</div>
     </div>`).join("") || '<div class="muted pad">没有符合条件的题目</div>';
 }
@@ -151,13 +186,14 @@ function renderDetail() {
       <dt>答案格式</dt><dd>${esc(q.answer_format)}</dd>
       <dt>锚点论文</dt><dd>${anchors}</dd>
       <dt>检索范围</dt><dd>${q.conference.length ? esc(q.conference.join(", ")) : "全部会议"}</dd>
+      <dt>评测结果</dt><dd class="q-tags">${scoreBadges(q)}</dd>
     </dl>
     <details class="gold">
       <summary>标准答案 <span class="small">（判分函数 ${esc(q.evaluator.eval_func)}）</span></summary>
       <pre>${esc(goldText(q.evaluator))}</pre>
     </details>
     <div class="actions">
-      <button id="run" class="btn primary">${ICON.play}运行</button>
+      <button id="run" class="btn primary">${ICON.play}${state.runs ? "播放" : "运行"}</button>
       <button id="stop" class="btn hidden">停止</button>
       <span id="status" class="status"></span>
     </div>`;
@@ -177,13 +213,29 @@ function resetRun() {
 
 function setRunning(on, text) {
   $("#run").disabled = on;
-  $("#run").innerHTML = on ? '<span class="spinner"></span>运行中' : `${ICON.play}重新运行`;
+  const verb = state.runs ? "播放" : "运行";
+  $("#run").innerHTML = on ? `<span class="spinner"></span>${verb}中` : `${ICON.play}重新${verb}`;
   $("#stop").classList.toggle("hidden", !on);
   $("#status").textContent = text;
 }
 
+async function replay() {  // 按固定节奏播放录好的事件；耗时等统计是录制时的真实数字
+  const { model, events } = state.runs[state.current.uuid];
+  const controller = state.controller = new AbortController();
+  setRunning(true, `录制的模型：${model}`);
+  for (const e of events) {
+    await new Promise(r => setTimeout(r, e.event === "start" ? 300 : 1100));
+    if (controller.signal.aborted) return;
+    handle(e);
+  }
+  state.controller = null;
+  clearPending();
+  setRunning(false, "播放完毕");
+}
+
 async function start() {
   resetRun();
+  if (state.runs) return replay();
   const provider = $("#provider").value;
   const payload = {
     uuid: state.current.uuid, provider, api_key: $("#api-key").value.trim(),

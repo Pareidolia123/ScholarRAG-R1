@@ -1,5 +1,10 @@
 .DS_Store
+.vscode/
 __pycache__/
-data/
 .env
-docs/PLAN.md
+data/
+# 本地的工作记录和实验中间结果
+CLAUDE.md
+docs/
+results/agent/
+results/retrieval/

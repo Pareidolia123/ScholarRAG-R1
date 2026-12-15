@@ -3,8 +3,7 @@
 
     LLM_PROVIDER=glm python analyze_errors.py <轨迹 jsonl>
 
-用 glm（reasoning_effort=low）即可：0.792 版 16 道由 glm-think 归因的错题，glm 判出 15 道相同，费用约为五分之一
-（思考模式每题输出约 4,700 token）。阶段 3 前两次归因（基线、0.792 版）用的是 glm-think。
+用 glm（reasoning_effort=low）即可：抽查的 16 道错题里 15 道与思考模式归因相同，费用约为五分之一。
 
 信号：证据库里有没有标准答案（标准答案的所有字符串部分都原样出现）；有没有找到 reference 论文；是否用满 8 步。
 规则：标准答案在证据库里 -> 找到了但答案没用上；没找到 reference 论文且用满 8 步 -> 检索没找到证据；其余交给 LLM。

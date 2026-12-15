@@ -4,7 +4,8 @@
     python make_sft_data.py <输出 jsonl> <轨迹 jsonl>...
 
 只保留答对的轨迹（score == 1）且不超过 MAX_STEPS 步，每题最多 PER_QUESTION 条，工具调用少的优先；工具参数不是合法 JSON 的轨迹丢掉。
-v1 每题 2 条、不限步数，7B 学会了"一直搜到第 8 步"；v2 每题 1 条、最多 6 步。
+只留最短的正确轨迹，是为了让模型学会找到证据就作答，而不是把步数用满。
+评测题的轨迹自动跳过，只有划入训练的那一半 retrieval 题（results/retrieval_split.json）例外。
 assistant 的工具调用直接写成 Qwen2.5 原生的 hermes 格式（<tool_call>{"name", "arguments"}</tool_call>），
 与 vLLM 推理时 Qwen 的对话模板一致；工具返回用 role=tool，ms-swift 的 hermes 模板会把连续的工具返回合并成一轮。
 ms-swift 要求 user / assistant 交替，工具返回算 user 轮，所以紧跟在工具返回后的用户消息（最后一步的"现在作答"提示）去掉。
@@ -17,6 +18,7 @@ from agent_prompts import TOOLS
 
 PER_QUESTION = 1
 MAX_STEPS = 6
+train_retrieval = set(json.load(open("results/retrieval_split.json"))["train"])
 
 
 def assistant_text(m):
@@ -37,6 +39,11 @@ def convert(record):
     return {"tools": TOOLS, "messages": messages}
 
 
+def for_training(record):
+    """训练题是涉及 table / image / formula 的题，加上一半 retrieval 题"""
+    return bool(set(record["tags"]) & {"table", "image", "formula"}) or record["uuid"] in train_retrieval
+
+
 def valid(record):
     try:
         for m in record["messages"]:
@@ -52,7 +59,7 @@ if __name__ == "__main__":
     for path in sys.argv[2:]:
         for line in open(path):
             r = json.loads(line)
-            if r["score"] == 1 and r["steps"] <= MAX_STEPS and valid(r):
+            if r["score"] == 1 and r["steps"] <= MAX_STEPS and for_training(r) and valid(r):
                 by_question[r["uuid"]].append(r)
     with open(sys.argv[1], "w") as f:
         n = 0

@@ -1,8 +1,8 @@
 """
 批量运行 agent，用 AirQA 官方判分函数评测只涉及 text / metadata 的题目（默认客观题）。在仓库根目录下运行：
 
-    python run_agent.py --counts 1 1 1 1 --out results/agent/smoke4.jsonl
-    python run_agent.py --counts 15 15 10 10 --workers 8 --out results/agent/stage2_dev50.jsonl
+    python run_agent.py --counts 1 1 1 1 --out results/agent/smoke.jsonl
+    python run_agent.py --counts 96 94 288 85 --workers 8 --out results/agent/objective563.jsonl
     python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/subjective170.jsonl
     LLM_PROVIDER=deepseek-sample python run_agent.py --counts 120 102 0 101 --train --workers 12 --out <训练轨迹>.jsonl
 
@@ -30,7 +30,7 @@ TYPES = ["single", "multiple", "retrieval", "comprehensive"]
 def sample(questions, counts, kind, train):
     """
     每种题型用固定种子 0 抽题；kind 为 objective 或 subjective。
-    评测题只取 text / metadata 的题（733 道）；train 时取其余涉及 table / image / formula 的 513 道，作为阶段 4 的训练题。
+    评测题只取 text / metadata 的题（733 道）；train 时取其余涉及 table / image / formula 的 513 道，作为训练题。
     """
     picked = []
     for qtype, n in zip(TYPES, counts):
@@ -77,7 +77,7 @@ if __name__ == "__main__":
     parser.add_argument("--subjective", action="store_true", help="测主观题（默认测客观题）")
     parser.add_argument("--train", action="store_true", help="用训练题（涉及 table / image / formula 的 513 道）")
     parser.add_argument("--workers", type=int, default=4, help="并发线程数")
-    parser.add_argument("--out", required=True, help="轨迹输出路径，例如 results/agent/stage2_dev50.jsonl")
+    parser.add_argument("--out", required=True, help="轨迹输出路径，例如 results/agent/objective563.jsonl")
     args = parser.parse_args()
 
     from judge import JUDGE_NAME, evaluate_airqa, usage as judge_usage  # 导入时替换 AirQA 判分调用的模型
