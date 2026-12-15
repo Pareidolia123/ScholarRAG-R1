@@ -19,11 +19,11 @@ import os
 import re
 import threading
 
-from airqa_data import clean_text, load_metadata, load_sections
-from build_index import AIRQA_DIR, EMBEDDING_MODEL, INDEX_DIR
-from hybrid_retriever import get_embedding, get_reranker, load_retriever
-from pdf_text import pdf_text
-from ref_links import RefLinker
+from scholarrag.retrieval.airqa import clean_text, load_metadata, load_sections
+from scholarrag.retrieval.index import AIRQA_DIR, EMBEDDING_MODEL, INDEX_DIR
+from scholarrag.retrieval.hybrid import get_embedding, get_reranker, load_retriever
+from scholarrag.retrieval.pdf import pdf_text
+from scholarrag.retrieval.refs import RefLinker
 
 RERANKER = "BAAI/bge-reranker-v2-m3"
 MAX_AUTHORS = 20       # 极少数论文有上百位作者，只列前 20 位

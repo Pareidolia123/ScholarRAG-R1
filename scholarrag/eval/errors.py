@@ -1,7 +1,7 @@
 """
 错误归因：先用规则算三个信号，再让 LLM 读轨迹，把规则判不了的错题分到四类里。在仓库根目录下运行：
 
-    LLM_PROVIDER=glm python analyze_errors.py <轨迹 jsonl>
+    LLM_PROVIDER=glm python -m scholarrag.eval.errors <轨迹 jsonl>
 
 用 glm（reasoning_effort=low）即可：抽查的 16 道错题里 15 道与思考模式归因相同，费用约为五分之一。
 
@@ -17,11 +17,11 @@ import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from airqa_data import load_questions
-from build_index import AIRQA_DIR
-from llm import MODEL, PROVIDER, chat
+from scholarrag.retrieval.airqa import load_questions
+from scholarrag.retrieval.index import AIRQA_DIR
+from scholarrag.agent.llm import MODEL, PROVIDER, chat
 
-# 与 agent.py / run_agent.py 一致；不直接导入它们，因为导入 agent 会加载检索索引
+# 与 scholarrag/agent/loop.py / scholarrag/eval/run.py 一致；不直接导入它们，因为导入 agent 会加载检索索引
 MAX_STEPS = 8
 TYPES = ["single", "multiple", "retrieval", "comprehensive"]
 

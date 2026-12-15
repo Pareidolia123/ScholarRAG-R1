@@ -1,10 +1,10 @@
 """
 批量运行 agent，用 AirQA 官方判分函数评测只涉及 text / metadata 的题目（默认客观题）。在仓库根目录下运行：
 
-    python run_agent.py --counts 1 1 1 1 --out results/agent/smoke.jsonl
-    python run_agent.py --counts 96 94 288 85 --workers 8 --out results/agent/objective563.jsonl
-    python run_agent.py --counts 65 73 0 32 --subjective --workers 8 --out results/agent/subjective170.jsonl
-    LLM_PROVIDER=deepseek-sample python run_agent.py --counts 120 102 0 101 --train --workers 12 --out <训练轨迹>.jsonl
+    python -m scholarrag.eval.run --counts 1 1 1 1 --out results/agent/smoke.jsonl
+    python -m scholarrag.eval.run --counts 96 94 288 85 --workers 8 --out results/agent/objective563.jsonl
+    python -m scholarrag.eval.run --counts 65 73 0 32 --subjective --workers 8 --out results/agent/subjective170.jsonl
+    LLM_PROVIDER=deepseek-sample python -m scholarrag.eval.run --counts 120 102 0 101 --train --workers 12 --out <训练轨迹>.jsonl
 
 主观题用 AirQA 的 LLM 判分函数，判分模型见 judge.py（GLM-5.3 默认思考），与论文用的 GPT-4o-mini（官方代码现默认 gpt-5-mini）不同。
 
@@ -19,10 +19,10 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from agent import MAX_STEPS, run
-from airqa_data import load_questions
-from build_index import AIRQA_DIR
-from llm import MODEL, PROVIDER, PROVIDERS
+from scholarrag.agent.loop import MAX_STEPS, run
+from scholarrag.retrieval.airqa import load_questions
+from scholarrag.retrieval.index import AIRQA_DIR
+from scholarrag.agent.llm import MODEL, PROVIDER, PROVIDERS
 
 TYPES = ["single", "multiple", "retrieval", "comprehensive"]
 
@@ -80,7 +80,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="轨迹输出路径，例如 results/agent/objective563.jsonl")
     args = parser.parse_args()
 
-    from judge import JUDGE_NAME, evaluate_airqa, usage as judge_usage  # 导入时替换 AirQA 判分调用的模型
+    from scholarrag.eval.judge import JUDGE_NAME, evaluate_airqa, usage as judge_usage  # 导入时替换 AirQA 判分调用的模型
 
     questions = sample(load_questions(AIRQA_DIR), args.counts, "subjective" if args.subjective else "objective", args.train)
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

@@ -1,8 +1,8 @@
 """
 为 AirQA 建两层索引，只需运行一次。在仓库根目录下运行：
 
-    python build_index.py                     # 全量，约 1.4 万篇论文、100 万块，建议在 GPU 服务器上跑
-    python build_index.py --chunk_papers 100  # 章节块只取题目涉及的前 100 篇论文，本机调试用
+    python -m scholarrag.retrieval.index                     # 全量，约 1.4 万篇论文、100 万块，建议在 GPU 服务器上跑
+    python -m scholarrag.retrieval.index --chunk_papers 100  # 章节块只取题目涉及的前 100 篇论文，本机调试用
 
 输出（INDEX_DIR 下）：
     ligature_map.json        连字修复表（frst -> first 等）
@@ -15,9 +15,9 @@ import os
 
 from tqdm import tqdm
 
-from airqa_data import (build_ligature_map, chunk_documents, load_metadata, load_questions,
-                        load_sections, paper_document)
-from hybrid_retriever import get_embedding, save_index
+from scholarrag.retrieval.airqa import (build_ligature_map, chunk_documents, load_metadata, load_questions,
+                                        load_sections, paper_document)
+from scholarrag.retrieval.hybrid import get_embedding, save_index
 
 AIRQA_DIR = "data/AirQA/data"
 INDEX_DIR = "data/airqa_index"

@@ -1,7 +1,7 @@
 """
 把 DeepSeek 在训练题上的轨迹转成 ms-swift 的 SFT 数据（jsonl，每行 {"tools", "messages"}）。在仓库根目录下运行：
 
-    python make_sft_data.py <输出 jsonl> <轨迹 jsonl>...
+    python -m scholarrag.training.sft_data <输出 jsonl> <轨迹 jsonl>...
 
 只保留答对的轨迹（score == 1）且不超过 MAX_STEPS 步，每题最多 PER_QUESTION 条，工具调用少的优先；工具参数不是合法 JSON 的轨迹丢掉。
 只留最短的正确轨迹，是为了让模型学会找到证据就作答，而不是把步数用满。
@@ -14,7 +14,7 @@ import json
 import sys
 from collections import defaultdict
 
-from agent_prompts import TOOLS
+from scholarrag.agent.prompts import TOOLS
 
 PER_QUESTION = 1
 MAX_STEPS = 6

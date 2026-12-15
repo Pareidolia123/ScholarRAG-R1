@@ -1,7 +1,7 @@
 """
-录制网页的回放数据 web/demo.json：通过正在运行的 web_app.py 跑几道例题，保存产出的事件。在仓库根目录下运行：
+录制网页的回放数据 web/demo.json：通过正在运行的 scholarrag.web.app 跑几道例题，保存产出的事件。在仓库根目录下运行：
 
-    python record_demo.py <模型（llm.PROVIDERS 里的名称）> <显示的模型名> <题目 uuid>...
+    python -m scholarrag.web.record_demo <模型（llm.PROVIDERS 里的名称）> <显示的模型名> <题目 uuid>...
 """
 import json
 import sys

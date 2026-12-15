@@ -1,11 +1,11 @@
 """
-ms-swift GRPO 插件（--external_plugins grpo_plugin.py 加载）：
+ms-swift GRPO 插件（--external_plugins scholarrag/training/grpo_plugin.py 加载）：
 
-    airqa 多轮调度：模型每轮输出 hermes 格式的 <tool_call>，交给 serve_tools.py 执行，工具返回作为 role=tool 接回对话；
+    airqa 多轮调度：模型每轮输出 hermes 格式的 <tool_call>，交给 scholarrag/training/serve_tools.py 执行，工具返回作为 role=tool 接回对话；
         调用 answer、没有工具调用或到达 --max_turns 时结束
     airqa 奖励：最后一轮 answer 的答案用 AirQA 官方 evaluate_airqa 判分（0 或 1），没有作答记 0
 
-数据每行 {"messages", "tools", "qid"}，见 make_grpo_data.py；qid 是题目 uuid（ms-swift 自己占用了 uuid 这一列名）。
+数据每行 {"messages", "tools", "qid"}，见 scholarrag/training/grpo_data.py；qid 是题目 uuid（ms-swift 自己占用了 uuid 这一列名）。
 """
 import json
 import re

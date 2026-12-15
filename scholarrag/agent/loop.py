@@ -10,11 +10,11 @@ import time
 
 from openai import BadRequestError
 
-from agent_prompts import (ANSWER, CHECK, FORCE_ANSWER, LAST_STEP, MAX_STEPS, NUDGE, SYSTEM,  # noqa: F401
-                           TOOLS)
-from llm import chat
-from tools import (EvidenceStore, add_paper, find_in_paper, format_item, format_results, read_section, search_chunks,
-                   search_fulltext, search_papers)
+from scholarrag.agent.prompts import (ANSWER, CHECK, FORCE_ANSWER, LAST_STEP, MAX_STEPS, NUDGE, SYSTEM,  # noqa: F401
+                                     TOOLS)
+from scholarrag.agent.llm import chat
+from scholarrag.agent.tools import (EvidenceStore, add_paper, find_in_paper, format_item, format_results, read_section,
+                                    search_chunks, search_fulltext, search_papers)
 
 
 def user_message(store, q):
@@ -80,7 +80,7 @@ def steps(q, chat=chat):
         model  一次模型回复：思考过程（思考模型才有）、文字说明、决定调用的工具和参数
         tool   一次工具调用返回的证据条目（没有条目时给出工具返回的原文，如章节列表）
         done   完整记录，与 run 的返回值相同
-    chat 是调用模型的函数，默认用 llm.py 里按环境变量选的模型。
+    chat 是调用模型的函数，默认用 scholarrag/agent/llm.py 里按环境变量选的模型。
     """
     start = time.time()
     store = EvidenceStore()

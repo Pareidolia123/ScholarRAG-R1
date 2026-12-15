@@ -1,8 +1,10 @@
 #!/bin/bash
-# SFT：Qwen2.5-7B-Instruct + LoRA，数据由 make_sft_data.py 生成。ms-swift 4.1.1，两张卡数据并行。
-#   bash train_sft.sh <sft jsonl> <输出目录>      # 环境变量 MODEL 可指定本地模型目录
+# SFT：Qwen2.5-7B-Instruct + LoRA，数据由 scholarrag/training/sft_data.py 生成。ms-swift 4.1.1，两张卡数据并行。
+#   bash scripts/train_sft.sh <sft jsonl> <输出目录>      # 环境变量 MODEL 可指定本地模型目录
 # loss 只算 assistant 的回复（loss_scale default）；超过 24k token 的样本丢掉。
 set -e
+cd "$(dirname "$0")/.."
+
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0,1} NPROC_PER_NODE=2
 swift sft \
     --model "${MODEL:-Qwen/Qwen2.5-7B-Instruct}" \

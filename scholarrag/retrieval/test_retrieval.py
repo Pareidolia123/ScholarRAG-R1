@@ -1,9 +1,9 @@
 """
 检索层测试。在仓库根目录下运行：
 
-    python test_retrieval.py                          # 用 build_index.py 建好的真实索引（bge）
-    python test_retrieval.py --reranker BAAI/bge-reranker-v2-m3
-    python test_retrieval.py --offline                # 没有 GPU 和模型时的流程自检
+    python -m scholarrag.retrieval.test_retrieval                          # 用 scholarrag/retrieval/index.py 建好的真实索引（bge）
+    python -m scholarrag.retrieval.test_retrieval --reranker BAAI/bge-reranker-v2-m3
+    python -m scholarrag.retrieval.test_retrieval --offline                # 没有 GPU 和模型时的流程自检
 
 两项测试：
 1. 论文级：AirQA 的 retrieval 类题目给出论文描述、要求找出是哪篇论文，
@@ -23,9 +23,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import Normalizer
 
-from airqa_data import load_questions
-from build_index import AIRQA_DIR, EMBEDDING_MODEL, INDEX_DIR, build
-from hybrid_retriever import get_embedding, get_reranker, load_retriever
+from scholarrag.retrieval.airqa import load_questions
+from scholarrag.retrieval.index import AIRQA_DIR, EMBEDDING_MODEL, INDEX_DIR, build
+from scholarrag.retrieval.hybrid import get_embedding, get_reranker, load_retriever
 
 MODES = ["bm25", "dense", "hybrid"]
 

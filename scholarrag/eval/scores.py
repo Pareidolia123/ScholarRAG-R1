@@ -1,7 +1,7 @@
 """
-在没有参与训练的 419 道客观题上比较各模型：288 道 retrieval 题有一半用于训练，只算留出的 144 道（切分见 make_grpo_data.py），其余题型全算。
+在没有参与训练的 419 道客观题上比较各模型：288 道 retrieval 题有一半用于训练，只算留出的 144 道（切分见 scholarrag/training/grpo_data.py），其余题型全算。
 
-    python split_scores.py results/*_objective_scores.jsonl
+    python -m scholarrag.eval.scores results/*_objective_scores.jsonl
 
 输出 markdown 表：各题型准确率和合计。每行是一道题：uuid、type、score。
 """

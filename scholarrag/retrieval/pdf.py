@@ -4,7 +4,7 @@
 PDF 按需从 AirQA 的 HuggingFace 仓库下载（papers/<会议>/<uuid>.pdf），用 PyMuPDF 抽取每页文字和链接，
 存到 data/pdf_text/<uuid>.json，PDF 本身不保留。预先下载评测题目涉及的论文（在仓库根目录下运行）：
 
-    python pdf_text.py
+    python -m scholarrag.retrieval.pdf
 """
 import json
 import os
@@ -42,8 +42,8 @@ def pdf_text(paper_id, pdf_path):
 
 
 if __name__ == "__main__":
-    from airqa_data import load_metadata, load_questions
-    from build_index import AIRQA_DIR
+    from scholarrag.retrieval.airqa import load_metadata, load_questions
+    from scholarrag.retrieval.index import AIRQA_DIR
 
     metadata = load_metadata(AIRQA_DIR)
     ids = sorted({p for q in load_questions(AIRQA_DIR) if not set(q["tags"]) & {"table", "image", "formula"}

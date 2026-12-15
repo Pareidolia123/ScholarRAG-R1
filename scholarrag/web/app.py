@@ -1,7 +1,7 @@
 """
 网页演示：选一道 AirQA 题目、填写模型接口，实时展示 agent 每一步的检索、判断和作答过程。在仓库根目录下运行：
 
-    CUDA_VISIBLE_DEVICES=0 python web_app.py --port 8501
+    CUDA_VISIBLE_DEVICES=0 python -m scholarrag.web.app --port 8501
 
 启动时加载检索索引（约 2.5 分钟），之后在浏览器打开 http://localhost:8501（VS Code 远程连接会自动转发端口）。
 页面在 web/ 目录；接口：
@@ -10,7 +10,7 @@
     GET  /api/providers  预设的模型，以及服务器是否已配置对应的 key
     POST /api/run        运行一道题，按行返回 agent.steps 产出的事件（NDJSON）
 
-没有后端时（python -m http.server -d web），页面回放 web/demo.json 里录好的运行过程，由 record_demo.py 生成。
+没有后端时（python -m http.server -d web），页面回放 web/demo.json 里录好的运行过程，由 scholarrag/web/record_demo.py 生成。
 """
 import argparse
 import json
@@ -23,12 +23,12 @@ from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from agent import MAX_STEPS, steps
-from airqa_data import load_questions
-from build_index import AIRQA_DIR
-from llm import LLM, PROVIDERS, from_provider
-from run_agent import TYPES
-from tools import paper_docs
+from scholarrag.agent.loop import MAX_STEPS, steps
+from scholarrag.retrieval.airqa import load_questions
+from scholarrag.retrieval.index import AIRQA_DIR
+from scholarrag.agent.llm import LLM, PROVIDERS, from_provider
+from scholarrag.eval.run import TYPES
+from scholarrag.agent.tools import paper_docs
 
 sys.path.insert(0, "data/AirQA")  # 官方评测代码 data/AirQA/evaluation
 from evaluation.evaluator import evaluate_airqa  # noqa: E402
